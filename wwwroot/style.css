@@ -475,13 +475,102 @@ dialog {
     flex-wrap: wrap
 }
 
-    .donate-row img {
-        width: 120px;
-        height: 120px;
-        border-radius: 10px;
-        border: 1px solid var(--line);
-        background: #fff
+dialog img {
+    max-width: 100%;
+    max-height: 75vh;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto 8px;
+    object-fit: contain;
+}
+.donate-row img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+    cursor: pointer;
+    display: block;
+}
+dialog {
+    margin: auto;
+}
+#donateCard > img.donate-img,
+#donateCard .donate-row img {
+    width: 100% !important;
+    max-width: 300px !important;
+    height: 300px !important;
+    min-width: 300px;
+    object-fit: contain !important;
+    display: block;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+    cursor: pointer;
+}
+
+#donateCard > img.donate-img {
+    margin: 0 auto 14px;
+}
+
+#donateCard .donate-row {
+    justify-content: center;
+}
+
+#donateCard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+}
+
+    #donateCard > img.donate-img,
+    #donateCard .donate-row img {
+        width: 220px !important;
+        height: 220px !important;
+        object-fit: contain !important;
+        margin: 0 !important;
     }
+
+    #donateCard .donate-row {
+        display: contents;
+    }
+
+/* Donate payment details */
+.donate-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.upi-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.upi-text {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.bank-info {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+    .bank-info .kv {
+        margin: 6px 0;
+    }
+
 
 .kv {
     font-size: 14px;

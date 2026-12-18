@@ -61,15 +61,15 @@
   "donate": {
     "title": "",
     "text": "",
-    "image": "images/masjid1.jpg",
-    "qr": "",
-    "upi": "",
+    "image": "images/2.jpg",
+    "qr": "images/1.jpg",
+    "upi": "masjidenadeem@indianbk",
     "payee": "Masjid-e-Nadeema",
     "bank": {
-      "accountName": "",
-      "bank": "",
-      "account": "",
-      "ifsc": ""
+      "accountName": "Masjid-e-Nadeema",
+      "bank": "Indian Bank Tolichowki Branch",
+      "account": "8389955959",
+      "ifsc": "IDIB000T601"
     }
   },
   "gallery": [
@@ -82,11 +82,11 @@
       "alt": "Masjid-e-Nadeema prayer hall"
     },
     {
-      "src": "images/masjid1.jpg",
+      "src": "images/masjid3.jpeg",
       "alt": "Masjid-e-Nadeema prayer hall"
     },
     {
-      "src": "images/masjid2.png",
+      "src": "images/masjid4.jpeg",
       "alt": "Masjid-e-Nadeema prayer hall"
     }
   ],

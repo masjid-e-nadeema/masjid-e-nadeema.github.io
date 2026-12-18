@@ -565,54 +565,143 @@ function renderGallery(){
 }
 
 /* ---------- Donate ---------- */
-function copyText(txt){
-  if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(() => toast(t('copied')), () => toast(txt));
-  } else { toast(txt); }
-}
-function renderDonate(){
-  const c = $('#donateCard'); c.innerHTML = '';
-  const base = D.donate || {}, bb = base.bank || {}, sd = S.donate || {};
-  const d = {
-    title: sd.title || base.title || '', text: sd.text || base.text || '',
-    image: sd.image || base.image || '', qr: sd.qr || base.qr || '',
-    upi: sd.upi || base.upi || '', payee: sd.payee || base.payee || D.name
-  };
-  const b = {
-    accountName: sd.account_name || bb.accountName || '', bank: sd.bank || bb.bank || '',
-    account: sd.account_number || bb.account || '', ifsc: sd.ifsc || bb.ifsc || ''
-  };
-  const hasBank = b.account || b.bank || b.ifsc || b.accountName;
-  const img = safeUrl(d.image), qr = safeUrl(d.qr);
-  if (!img && !qr && !d.upi && !hasBank && !d.title && !d.text){ c.appendChild(el('p', 'muted', t('tba'))); return; }
-  if (img){ const i = document.createElement('img'); i.src = img; i.alt = d.title || 'Donate'; i.className = 'donate-img'; i.loading = 'lazy'; c.appendChild(i); }
-  if (d.title) c.appendChild(el('h3', '', d.title));
-  if (d.text){ const p = el('p', 'donate-text', d.text); c.appendChild(p); }
-  const row = el('div', 'donate-row');
-  if (qr){ const i = document.createElement('img'); i.src = qr; i.alt = 'UPI QR'; row.appendChild(i); }
-  if (d.upi){
-    const info = el('div');
-    info.appendChild(el('b', '', t('upi_id')));
-    info.appendChild(el('div', '', d.upi));
-    const cp = el('button', 'btn small-btn', t('copy')); cp.type = 'button';
-    cp.addEventListener('click', () => copyText(d.upi));
-    info.appendChild(cp);
-    const pay = el('a', 'btn small-btn', t('pay_upi'));
-    pay.href = `upi://pay?pa=${encodeURIComponent(d.upi)}&pn=${encodeURIComponent(d.payee)}&cu=INR`;
-    pay.style.marginInlineStart = '8px';
-    info.appendChild(pay);
-    row.appendChild(info);
-  }
-  if (row.children.length) c.appendChild(row);
-  [['account_name', b.accountName], ['bank', b.bank], ['account', b.account], ['ifsc', b.ifsc]].forEach(([k, v]) => {
-    if (!v) return;
-    const line = el('div', 'kv');
-    line.appendChild(el('span', '', t(k) + ': '));
-    line.appendChild(document.createTextNode(v));
-    c.appendChild(line);
-  });
+function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt)
+            .then(() => toast(t('copied')), () => toast(txt));
+    } else {
+        toast(txt);
+    }
 }
 
+function renderDonate() {
+    const c = $('#donateCard');
+    c.innerHTML = '';
+
+    const base = D.donate || {};
+    const bb = base.bank || {};
+    const sd = S.donate || {};
+
+    const d = {
+        title: sd.title || base.title || '',
+        text: sd.text || base.text || '',
+        image: sd.image || base.image || '',
+        qr: sd.qr || base.qr || '',
+        upi: sd.upi || base.upi || '',
+        payee: sd.payee || base.payee || D.name
+    };
+
+    const b = {
+        accountName: sd.account_name || bb.accountName || '',
+        bank: sd.bank || bb.bank || '',
+        account: sd.account_number || bb.account || '',
+        ifsc: sd.ifsc || bb.ifsc || ''
+    };
+
+    const hasBank = b.account || b.bank || b.ifsc || b.accountName;
+    const img = safeUrl(d.image);
+    const qr = safeUrl(d.qr);
+
+    if (!img && !qr && !d.upi && !hasBank && !d.title && !d.text) {
+        c.appendChild(el('p', 'muted', t('tba')));
+        return;
+    }
+
+    // Images side by side
+    const imageRow = el('div', 'donate-images');
+
+    if (img) {
+        const i = document.createElement('img');
+        i.src = img;
+        i.alt = d.title || 'Donate';
+        i.className = 'donate-img';
+        i.loading = 'lazy';
+
+        i.addEventListener('click', () => {
+            $('#lightboxImg').src = img;
+            $('#lightboxImg').alt = i.alt;
+            const dialog = $('#lightbox');
+            if (dialog.showModal) dialog.showModal();
+        });
+
+        imageRow.appendChild(i);
+    }
+
+    if (qr) {
+        const i = document.createElement('img');
+        i.src = qr;
+        i.alt = 'UPI QR';
+        i.className = 'donate-img';
+        i.loading = 'lazy';
+
+        i.addEventListener('click', () => {
+            $('#lightboxImg').src = qr;
+            $('#lightboxImg').alt = 'UPI QR';
+            const dialog = $('#lightbox');
+            if (dialog.showModal) dialog.showModal();
+        });
+
+        imageRow.appendChild(i);
+    }
+
+    if (imageRow.children.length) {
+        c.appendChild(imageRow);
+    }
+
+    if (d.title) {
+        c.appendChild(el('h3', '', d.title));
+    }
+
+    if (d.text) {
+        c.appendChild(el('p', 'donate-text', d.text));
+    }
+
+    // UPI details
+    if (d.upi) {
+        const info = el('div', 'donate-info');
+
+        info.appendChild(el('b', '', t('upi_id')));
+
+        const upiRow = el('div', 'upi-row');
+
+        const upiText = el('span', 'upi-text', d.upi);
+        upiRow.appendChild(upiText);
+
+        const cp = el('button', 'btn small-btn', t('copy'));
+        cp.type = 'button';
+        cp.addEventListener('click', () => copyText(d.upi));
+        upiRow.appendChild(cp);
+
+        const pay = el('a', 'btn small-btn', t('pay_upi'));
+        pay.href = `upi://pay?pa=${encodeURIComponent(d.upi)}&pn=${encodeURIComponent(d.payee)}&cu=INR`;
+        upiRow.appendChild(pay);
+
+        info.appendChild(upiRow);
+        c.appendChild(info);
+    }
+
+    // Bank details
+    const bankInfo = el('div', 'bank-info');
+
+    [
+        ['account_name', b.accountName],
+        ['bank', b.bank],
+        ['account', b.account],
+        ['ifsc', b.ifsc]
+    ].forEach(([k, v]) => {
+        if (!v) return;
+
+        const line = el('div', 'kv');
+        line.appendChild(el('span', '', t(k) + ': '));
+        line.appendChild(document.createTextNode(v));
+
+        bankInfo.appendChild(line);
+    });
+
+    if (bankInfo.children.length) {
+        c.appendChild(bankInfo);
+    }
+}
 /* ---------- Contact (shown only if filled) ---------- */
 function renderContact(){
   const c = D.contact || {}, box = $('#contactCard'); box.innerHTML = '';
