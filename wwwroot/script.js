@@ -108,11 +108,16 @@ const I18N = {
     contact:'اتصل بنا', imam:'الإمام', phone:'الهاتف', email:'البريد', close:'إغلاق'
   }
 };
-Object.assign(I18N.en, { azaan:'Azaan', salah:'Salah', qibla_help:'On iPhone: Settings > Safari > Motion & Orientation Access, then try again. The site must be opened with https.' });
+Object.assign(I18N.en, { fb_email_app:'Send it through your email app instead', azaan:'Azaan', salah:'Salah', qibla_help:'On iPhone: Settings > Safari > Motion & Orientation Access, then try again. The site must be opened with https.' });
 Object.assign(I18N.ur, { azaan:'اذان', salah:'جماعت' });
 Object.assign(I18N.hi, { azaan:'अज़ान', salah:'जमात' });
 Object.assign(I18N.te, { azaan:'అజాన్', salah:'జమాత్' });
 Object.assign(I18N.ar, { azaan:'الأذان', salah:'الإقامة' });
+Object.assign(I18N.en, { in_progress:'Namaz in progress', current_prayer:'Current namaz', until_azaan:'left for Azaan', until_salah:'left for Salah' });
+Object.assign(I18N.ur, { in_progress:'نماز جاری ہے', current_prayer:'موجودہ نماز', until_azaan:'اذان میں باقی', until_salah:'جماعت میں باقی' });
+Object.assign(I18N.hi, { in_progress:'नमाज़ जारी है', current_prayer:'मौजूदा नमाज़', until_azaan:'अज़ान में बाकी', until_salah:'जमात में बाकी' });
+Object.assign(I18N.te, { in_progress:'నమాజ్ జరుగుతోంది', current_prayer:'ప్రస్తుత నమాజ్', until_azaan:'అజాన్‌కు మిగిలింది', until_salah:'జమాత్‌కు మిగిలింది' });
+Object.assign(I18N.ar, { in_progress:'الصلاة جارية', current_prayer:'الصلاة الحالية', until_azaan:'المتبقي للأذان', until_salah:'المتبقي للإقامة' });
 const LANGS = [['en','English'],['ur','اردو'],['hi','हिन्दी'],['te','తెలుగు'],['ar','العربية']];
 const LOCALES = { en:'en-IN', ur:'ur-IN', hi:'hi-IN', te:'te-IN', ar:'ar' };
 const RTL = ['ur','ar'];
@@ -388,33 +393,53 @@ function renderTimings(){
 }
 function prayersFor(base){
   const fri = base.getDay() === 5, tm = tmFor(base);
+  const grace = D.nextPrayerAfterMinutes != null ? D.nextPrayerAfterMinutes : 15;
   return PRAYERS.map(k => {
     const key = (k === 'zuhr' && fri) ? 'jumuah' : k;
-    const when = tm[key].azaan || tm[key].salah;
-    return { key, at: at(base, when), azaan: tm[key].azaan, salah: tm[key].salah };
-  }).filter(p => p.at);
+    const azaanAt = at(base, tm[key].azaan), salahAt = at(base, tm[key].salah);
+    const first = azaanAt || salahAt, last = salahAt || azaanAt;
+    if (!first) return null;
+    return { key, azaan: tm[key].azaan, salah: tm[key].salah, azaanAt, salahAt, first, endAt: new Date(last.getTime() + grace * 60000) };
+  }).filter(Boolean);
 }
+/* A prayer stays "current" until Salah time + 15 minutes. Then the next prayer is shown. */
 function nextPrayer(){
   const now = new Date();
-  const today = prayersFor(now).find(p => p.at > now);
-  if (today) return today;
-  const tom = new Date(now); tom.setDate(tom.getDate() + 1);
-  return prayersFor(tom)[0] || null;
+  let p = prayersFor(now).find(x => now < x.endAt);
+  if (!p){
+    const tom = new Date(now); tom.setDate(tom.getDate() + 1);
+    p = prayersFor(tom)[0];
+  }
+  if (!p) return null;
+  let phase = 'now', target = null;
+  if (now < p.first){ phase = p.azaanAt && now < p.azaanAt ? 'azaan' : 'salah'; target = p.first; }
+  else if (p.azaanAt && p.salahAt && now < p.salahAt){ phase = 'salah'; target = p.salahAt; }
+  return Object.assign({}, p, { phase, target });
 }
 function tick(){
   if (!D) return;
   const dk = new Date().toDateString();
   if (dk !== tick.day){ tick.day = dk; renderTimings(); renderDates(); }
   const n = nextPrayer();
-  if (!n){ $('#cdName').textContent = '-'; $('#cdTime').textContent = '--:--:--'; $('#cdSub').textContent = ''; return; }
+  const T = $('#cdTime');
+  if (!n){ $('#cdName').textContent = '-'; T.textContent = '--:--:--'; $('#cdSub').textContent = ''; return; }
   if (n.key !== currentNext){ currentNext = n.key; renderTimings(); }
-  const diff = Math.max(0, Math.floor((n.at - new Date()) / 1000));
+  $('#cdName').textContent = t(n.key);
+  $('#cdSub').textContent = `${t('azaan')} ${fmt12(n.azaan)}  ·  ${t('salah')} ${fmt12(n.salah)}`;
+  if (n.phase === 'now'){
+    $('#cdLabel').textContent = t('current_prayer');
+    T.textContent = t('in_progress'); T.classList.add('cd-text');
+    $('#cdUnit').textContent = '';
+    return;
+  }
+  T.classList.remove('cd-text');
+  $('#cdLabel').textContent = t('next_prayer');
+  $('#cdUnit').textContent = n.phase === 'azaan' ? t('until_azaan') : t('until_salah');
+  const diff = Math.max(0, Math.floor((n.target - new Date()) / 1000));
   const hh = String(Math.floor(diff / 3600)).padStart(2,'0');
   const mm = String(Math.floor(diff % 3600 / 60)).padStart(2,'0');
   const ss = String(diff % 60).padStart(2,'0');
-  $('#cdName').textContent = t(n.key);
-  $('#cdSub').textContent = `${t('azaan')} ${fmt12(n.azaan)}  ·  ${t('salah')} ${fmt12(n.salah)}`;
-  $('#cdTime').textContent = `${hh}:${mm}:${ss}`;
+  T.textContent = `${hh}:${mm}:${ss}`;
 }
 
 /* ---------- Eid / Ramzan ---------- */
@@ -474,6 +499,7 @@ function qiblaBearing(lat, lng){
   return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
 }
 function renderQiblaInfo(msgKey){
+  if (!$('#qiblaInfo')) return;
   $('#qiblaInfo').textContent = t('qibla_info').replace('{deg}', Math.round(qiblaDeg));
   const m = $('#qiblaMsg'); if (!m) return;
   m.textContent = msgKey ? t(msgKey) + (msgKey === 'qibla_denied' ? ' ' + t('qibla_help') : '') : '';
@@ -603,6 +629,14 @@ function renderContact(){
 }
 
 /* ---------- Feedback (sent to Gmail through FormSubmit) ---------- */
+function showMailFallback(box, email, name, message){
+  box.querySelectorAll('.mail-fallback').forEach(n => n.remove());
+  const body = `${message}\n\n${name ? '- ' + name : ''}`.trim();
+  const a = el('a', 'mail-fallback', t('fb_email_app'));
+  a.href = `mailto:${email}?subject=${encodeURIComponent('Masjid-e-Nadeema website feedback')}&body=${encodeURIComponent(body)}`;
+  a.style.display = 'inline-block'; a.style.marginTop = '8px'; a.style.fontWeight = '600';
+  box.appendChild(document.createElement('br')); box.appendChild(a);
+}
 function initFeedback(){
   const form = $('#feedbackForm'), status = $('#fbStatus'), btn = $('#fbSend');
   const setStatus = (msg, cls) => { status.textContent = msg; status.className = 'small ' + (cls || ''); };
@@ -613,7 +647,7 @@ function initFeedback(){
     const name = $('#fbName').value.trim();
     if (!message){ setStatus(t('fb_empty'), 'err'); return; }
     const email = (D.feedbackEmail || '').trim();
-    const dbg = d => (['localhost','127.0.0.1'].includes(location.hostname) ? ' [' + d + ']' : '');
+    const dbg = d => ((['localhost','127.0.0.1'].includes(location.hostname) || /[?&]debug/.test(location.search)) ? ' [' + d + ']' : '');
     if (!email || email.startsWith('yourname@')){ console.warn('Set feedbackEmail in data.json'); setStatus(t('fb_error') + dbg('feedbackEmail not set in data.json'), 'err'); return; }
     btn.disabled = true; setStatus(t('sending'));
     try {
@@ -632,8 +666,8 @@ function initFeedback(){
       console.log('FormSubmit response:', res.status, data);
       if (res.ok && (data.success === true || data.success === 'true')){
         setStatus(t('sent'), 'ok'); form.reset();
-      } else { setStatus(t('fb_error') + dbg(data.message || ('HTTP ' + res.status)), 'err'); }
-    } catch(err){ console.error('Feedback error:', err); setStatus(t('fb_error') + dbg(String(err)), 'err'); }
+      } else { setStatus(t('fb_error') + dbg(data.message || ('HTTP ' + res.status)), 'err'); showMailFallback(status, email, name, message); }
+    } catch(err){ console.error('Feedback error:', err); setStatus(t('fb_error') + dbg(String(err)), 'err'); showMailFallback(status, email, name, message); }
     btn.disabled = false;
   });
 }
@@ -673,7 +707,7 @@ async function init(){
   $('#directionsBtn').href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
   $('#mapFrame').src = `https://www.google.com/maps?q=${q}&output=embed`;
 
-  initQibla(); initFeedback(); initShareInstall();
+  initFeedback(); initShareInstall();
   setLang(store.get('lang') || 'en');
   const refresh = () => { renderTimings(); renderRamzan(); renderDuaHadith(); renderAnnouncements(); renderDonate(); tick(); };
   loadSheet().then(refresh);
