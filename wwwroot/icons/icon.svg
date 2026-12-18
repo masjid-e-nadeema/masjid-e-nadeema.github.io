@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0F3D2E"/>
+  <!-- map pin above the dome -->
+  <path d="M256 70c-38 0-68 30-68 66 0 46 68 108 68 108s68-62 68-108c0-36-30-66-68-66z" fill="none" stroke="#C9A227" stroke-width="16" stroke-linejoin="round"/>
+  <circle cx="256" cy="136" r="20" fill="#C9A227"/>
+  <!-- dome -->
+  <path d="M136 372c0-62 44-104 120-104s120 42 120 104z" fill="#C9A227"/>
+  <rect x="112" y="372" width="288" height="26" rx="8" fill="#C9A227"/>
+  <!-- minarets -->
+  <rect x="84" y="300" width="22" height="98" rx="6" fill="#C9A227"/>
+  <rect x="406" y="300" width="22" height="98" rx="6" fill="#C9A227"/>
+  <path d="M95 270l-14 30h28z M417 270l-14 30h28z" fill="#C9A227"/>
+  <!-- door -->
+  <path d="M232 398v-44c0-14 10-24 24-24s24 10 24 24v44z" fill="#0F3D2E"/>
+</svg>
