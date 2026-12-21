@@ -16,117 +16,110 @@
 </head>
 <body>
 
-<header class="top">
-  <div class="brand">
-    <img src="icons/icon.svg" alt="" width="36" height="36">
-    <div>
-      <div class="brand-en" id="brandEn">Masjid-e-Nadeema</div>
-      <div class="brand-ur" id="brandUr">مسجد ندیمہ</div>
-    </div>
-  </div>
-  <div class="top-actions">
-    <button id="themeBtn" class="icon-btn" aria-label="Dark mode" data-i18n-aria="dark_mode">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
-    </button>
-  </div>
-</header>
+    <header class="top">
+        <div class="brand">
+            <img src="icons/icon.svg" alt="" width="36" height="36">
+            <div>
+                <div class="brand-en" id="brandEn">Masjid-e-Nadeema</div>
+                <div class="brand-ur" id="brandUr">مسجد ندیمہ</div>
+            </div>
+        </div>
+        <div class="top-actions">
+            <button id="themeBtn" class="icon-btn" aria-label="Dark mode" data-i18n-aria="dark_mode">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" /></svg>
+            </button>
+        </div>
+    </header>
 
-<section class="hero">
-  <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
-  <h1 id="heroName">Masjid-e-Nadeema</h1>
-  <p id="heroAddress">Nadeem Colony, Tolichowki, Hyderabad</p>
-  <p class="dates"><span id="hijriDate"></span><br><span id="gregDate"></span></p>
-  <div class="hero-btns">
-    <a class="btn gold" href="#timings" data-i18n="nav_timings">Namaz timings</a>
-    <a class="btn ghost" id="directionsBtn" href="#" target="_blank" rel="noopener" data-i18n="directions">Directions</a>
-  </div>
-</section>
+    <section class="hero">
+        <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+        <h1 id="heroName">Masjid-e-Nadeema</h1>
+        <p id="heroAddress">Nadeem Colony, Tolichowki, Hyderabad</p>
+        <p class="dates"><span id="hijriDate"></span><br><span id="gregDate"></span></p>
+        <div class="hero-btns">
+            <a class="btn gold" href="#timings" data-i18n="nav_timings">Namaz timings</a>
+            <a class="btn ghost" id="directionsBtn" href="#" target="_blank" rel="noopener" data-i18n="directions">Directions</a>
+        </div>
+    </section>
 
-<main>
+    <main>
 
-  <section class="block">
-    <h2 data-i18n="language">Language</h2>
-    <div class="pills" id="langPills"></div>
-  </section>
+        <section class="block">
+            <h2 data-i18n="language">Language</h2>
+            <div class="pills" id="langPills"></div>
+        </section>
 
-  <section class="block">
-    <div class="countdown" aria-live="off">
-      <small id="cdLabel">Next namaz</small>
-      <div class="cd-name" id="cdName">-</div>
-      <div class="cd-sub" id="cdSub"></div>
-      <div class="cd-time" id="cdTime">--:--:--</div>
-      <small id="cdUnit"></small>
-    </div>
-  </section>
+        <section class="block">
+            <div class="countdown" aria-live="off">
+                <small id="cdLabel">Next namaz</small>
+                <div class="cd-name" id="cdName">-</div>
+                <div class="cd-sub" id="cdSub"></div>
+                <div class="cd-time" id="cdTime">--:--:--</div>
+                <small id="cdUnit"></small>
+            </div>
+        </section>
 
-  <section class="block" id="timings">
-    <h2 data-i18n="timings">Namaz timings</h2>
-    <div class="tmtable" id="timingsGrid"></div>
-    <p class="muted small" id="sampleNote" hidden data-i18n="sample_note">These are sample times. Please confirm with the masjid.</p>
-  </section>
+        <section class="block" id="timings">
+            <h2 data-i18n="timings">Namaz timings</h2>
+            <div class="tmtable" id="timingsGrid"></div>
+            <p class="muted small" id="sampleNote" hidden data-i18n="sample_note">These are sample times. Please confirm with the masjid.</p>
+        </section>
 
-  <section class="block" id="ramzanBlock">
-    <h2 data-i18n="eid_ramzan">Eid and Ramzan</h2>
-    <div class="grid2" id="ramzanGrid"></div>
-  </section>
+        <section class="block" id="ramzanBlock">
+            <h2 data-i18n="eid_ramzan">Eid and Ramzan</h2>
+            <div class="grid2" id="ramzanGrid"></div>
+        </section>
 
-  <section class="block">
-    <h2 data-i18n="dua_hadith">Dua and Hadith of the day</h2>
-    <div class="card" id="duaHadith"></div>
-  </section>
+        <section class="block">
+            <h2 data-i18n="gallery">Gallery</h2>
+            <div class="grid2" id="galleryGrid"></div>
+        </section>
 
-  <section class="block">
-    <h2 data-i18n="announcements">Announcements</h2>
-    <div id="announcements"></div>
-  </section>
+        <section class="block">
+            <h2 data-i18n="donate">Donate</h2>
+            <div class="card" id="donateCard"></div>
 
-  <section class="block">
-    <h2 data-i18n="gallery">Gallery</h2>
-    <div class="grid2" id="galleryGrid"></div>
-  </section>
+        </section>
 
-  <section class="block">
-    <h2 data-i18n="donate">Donate</h2>
-    <div class="card" id="donateCard"></div>
-  </section>
+        <section class="block">
+            <h2 data-i18n="location">Location</h2>
+            <div class="map"><iframe id="mapFrame" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        </section>
 
-  <section class="block">
-    <h2 data-i18n="location">Location</h2>
-    <div class="map"><iframe id="mapFrame" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-  </section>
+        <section class="block">
+            <h2 data-i18n="feedback">Feedback and suggestions</h2>
+            <form class="card" id="feedbackForm" novalidate>
+                <input type="text" id="fbName" name="name" maxlength="60" autocomplete="name" data-i18n-ph="name_opt" placeholder="Name (optional)">
+                <textarea id="fbMsg" name="message" rows="4" maxlength="1000" required data-i18n-ph="message" placeholder="Your message"></textarea>
+                <input type="text" name="_honey" id="fbHoney" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+                <button class="btn gold block-btn" type="submit" id="fbSend" data-i18n="send">Send</button>
+                <p class="small" id="fbStatus" role="status"></p>
+            </form>
+        </section>
 
-  <section class="block">
-    <h2 data-i18n="feedback">Feedback and suggestions</h2>
-    <form class="card" id="feedbackForm" novalidate>
-      <input type="text" id="fbName" name="name" maxlength="60" autocomplete="name" data-i18n-ph="name_opt" placeholder="Name (optional)">
-      <textarea id="fbMsg" name="message" rows="4" maxlength="1000" required data-i18n-ph="message" placeholder="Your message"></textarea>
-      <input type="text" name="_honey" id="fbHoney" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-      <button class="btn gold block-btn" type="submit" id="fbSend" data-i18n="send">Send</button>
-      <p class="small" id="fbStatus" role="status"></p>
-    </form>
-  </section>
+        <section class="block two">
+            <button class="btn solid" id="shareBtn" data-i18n="share">Share</button>
+            <button class="btn outline" id="installBtn" data-i18n="add_home">Add to Home Screen</button>
+        </section>
 
-  <section class="block two">
-    <button class="btn solid" id="shareBtn" data-i18n="share">Share</button>
-    <button class="btn outline" id="installBtn" data-i18n="add_home">Add to Home Screen</button>
-  </section>
+        <section class="block" id="contactBlock" hidden>
+            <h2 data-i18n="contact">Contact</h2>
+            <div class="card" id="contactCard"></div>
+        </section>
 
-  <section class="block" id="contactBlock" hidden>
-    <h2 data-i18n="contact">Contact</h2>
-    <div class="card" id="contactCard"></div>
-  </section>
+    </main>
 
-</main>
+    <footer class="foot">
+        <div id="footName">Masjid-e-Nadeema</div>
+        <div class="small" id="footAddr">Nadeem Colony, Tolichowki, Hyderabad</div>
+        <div class="small site-version" style="opacity:.55;margin-top:6px">Site version v5 (18 Dec 2026)</div>
+    </footer>
 
-<footer class="foot">
-  <div id="footName">Masjid-e-Nadeema</div>
-  <div class="small" id="footAddr">Nadeem Colony, Tolichowki, Hyderabad</div>
-  <div class="small site-version" style="opacity:.55;margin-top:6px">Site version v5 (18 Dec 2026)</div>
-</footer>
+    <dialog id="lightbox"><img id="lightboxImg" alt=""><button class="btn small-btn" id="lightboxClose" data-i18n="close">Close</button></dialog>
+    <div id="toast" class="toast" role="status"></div>
 
-<dialog id="lightbox"><img id="lightboxImg" alt=""><button class="btn small-btn" id="lightboxClose" data-i18n="close">Close</button></dialog>
-<div id="toast" class="toast" role="status"></div>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
+    
+    <script src="extras.js"></script>
 </body>
 </html>

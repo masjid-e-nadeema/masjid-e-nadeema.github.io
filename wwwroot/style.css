@@ -466,6 +466,43 @@ dialog {
         margin: 0 auto 8px
     }
 
+/* Gallery - 6 photos per row */
+#galleryGrid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+
+    #galleryGrid .gal {
+        width: 100%;
+        height: 110px;
+        min-width: 0;
+        cursor: pointer;
+    }
+
+        #galleryGrid .gal img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+/* Tablet */
+@media (max-width: 900px) {
+    #galleryGrid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    #galleryGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+
 /* donate */
 .donate-row {
     display: flex;
@@ -631,6 +668,23 @@ form input[type=text], form textarea {
     color: #ff8a80
 }
 
+/* Fast feedback button */
+#fbSend:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    pointer-events: none;
+}
+
+#fbSend {
+    transition: opacity 0.2s ease;
+}
+
+/* Feedback status */
+#fbStatus {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
 /* footer & toast */
 .foot {
     margin-top: 22px;
@@ -787,3 +841,78 @@ form input[type=text], form textarea {
     letter-spacing: 0;
     margin: 6px 0
 }
+
+/* ---- Gallery: 4 photos in one row on bigger screens (2 on phones) ---- */
+#galleryGrid {
+    display: grid !important;
+    grid-template-columns: repeat(2,1fr) !important;
+    gap: 8px
+}
+
+@media (min-width:600px) {
+    #galleryGrid {
+        grid-template-columns: repeat(4,1fr) !important
+    }
+}
+
+/* ---- Dark mode: Black and Gold ---- */
+[data-theme="dark"] {
+    --bg: #0B0B0B;
+    --card: #171717;
+    --soft: #1E1E1E;
+    --cream: #1B170C;
+    --ink: #F4EBD0;
+    --sub: #B9AE8A;
+    --line: #3A3320;
+    --green: #000000;
+    --gold: #D4AF37;
+    --on-gold: #111111;
+}
+
+    [data-theme="dark"] .top {
+        border-bottom: 1px solid #2E2A1A
+    }
+
+    [data-theme="dark"] .hero {
+        background: #000
+    }
+
+        [data-theme="dark"] .hero p,
+        [data-theme="dark"] .countdown small,
+        [data-theme="dark"] .cd-sub,
+        [data-theme="dark"] .foot {
+            color: var(--sub)
+        }
+
+    [data-theme="dark"] .countdown {
+        background: #000;
+        border: 1px solid var(--gold)
+    }
+
+    [data-theme="dark"] .tmrow b.salah {
+        color: var(--gold)
+    }
+
+    [data-theme="dark"] .tmrow.jumuah b.salah {
+        color: var(--on-gold)
+    }
+
+    [data-theme="dark"] .foot {
+        background: #000;
+        border-top: 1px solid #2E2A1A
+    }
+
+    [data-theme="dark"] .card,
+    [data-theme="dark"] .bank-info {
+        border-color: var(--line)
+    }
+
+    [data-theme="dark"] .btn.solid {
+        background: var(--gold);
+        color: var(--on-gold)
+    }
+
+    [data-theme="dark"] .btn.outline {
+        border-color: var(--gold);
+        color: var(--gold)
+    }

@@ -53,6 +53,12 @@
     }
   ],
   "feedbackEmail": "mohammednuman149@gmail.com",
+  "feedbackKey": "7e1944678197d83fb63f80a1ce7b0e2e",
+  "feedbackForm": {
+    "action": "",
+    "nameEntry": "",
+    "messageEntry": ""
+  },
   "contact": {
     "imam": "",
     "phone": "",
@@ -78,7 +84,7 @@
       "alt": "Masjid-e-Nadeema prayer hall"
     },
     {
-      "src": "images/masjid2.png",
+      "src": "images/masjid2.jpg",
       "alt": "Masjid-e-Nadeema prayer hall"
     },
     {
@@ -88,40 +94,22 @@
     {
       "src": "images/masjid4.jpeg",
       "alt": "Masjid-e-Nadeema prayer hall"
-    }
-  ],
-  "duas": [
-    {
-      "ar": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
-      "en": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
-      "ref": "Quran 2:201"
     },
     {
-      "ar": "رَبِّ زِدْنِي عِلْمًا",
-      "en": "My Lord, increase me in knowledge.",
-      "ref": "Quran 20:114"
+      "src": "images/3.jpg",
+      "alt": "Masjid-e-Nadeema prayer hall"
     },
     {
-      "ar": "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
-      "en": "My Lord, have mercy on them (my parents) as they raised me when I was small.",
-      "ref": "Quran 17:24"
-    }
-  ],
-  "hadith": [
-    {
-      "ar": "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
-      "en": "The best among you are those who learn the Quran and teach it.",
-      "ref": "Sahih al-Bukhari"
+      "src": "images/4.jpg",
+      "alt": "Masjid-e-Nadeema prayer hall"
     },
     {
-      "ar": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",
-      "en": "Actions are judged by intentions.",
-      "ref": "Sahih al-Bukhari and Sahih Muslim"
+      "src": "images/5.jpg",
+      "alt": "Masjid-e-Nadeema prayer hall"
     },
     {
-      "ar": "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",
-      "en": "Your smile in the face of your brother is charity.",
-      "ref": "Jami at-Tirmidhi"
+      "src": "images/6.jpg",
+      "alt": "Masjid-e-Nadeema prayer hall"
     }
   ],
   "sheetId": "1JUGVs0qFrBYAiHLQWFXZxE-BEGGVnyBxXjh-821c_xk",

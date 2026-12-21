@@ -199,21 +199,68 @@ function setLang(code){
 }
 
 /* ---------- Dates ---------- */
-function renderDates(){
-  const loc = LOCALES[lang] || 'en-IN';
-  const now = new Date();
-  try {
-    $('#gregDate').textContent = now.toLocaleDateString(loc, { weekday:'long', day:'numeric', month:'long', year:'numeric' });
-  } catch(e){ $('#gregDate').textContent = now.toDateString(); }
-  const h = new Date(now.getTime() + (D.hijriOffset || 0) * 864e5);
-  let txt = '';
-  try {
-    txt = new Intl.DateTimeFormat(loc + '-u-ca-islamic-umalqura', { day:'numeric', month:'long', year:'numeric' }).format(h);
-  } catch(e){
-    try { txt = new Intl.DateTimeFormat('en-u-ca-islamic', { day:'numeric', month:'long', year:'numeric' }).format(h); } catch(e2){}
-  }
-  $('#hijriDate').textContent = txt;
+
+/* ---------- Dates ---------- */
+function renderDates() {
+    const loc = LOCALES[lang] || 'en-IN';
+    const now = new Date();
+
+    // Gregorian Date
+    try {
+        $('#gregDate').textContent = now.toLocaleDateString(loc, {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+    } catch (e) {
+        $('#gregDate').textContent = now.toDateString();
+    }
+
+    // Hijri Islamic Month Names
+    const hijriMonths = [
+        'Muharram',
+        'Safar',
+        "Rabi' al-Awwal",
+        "Rabi' al-Thani",
+        'Jumada al-Awwal',
+        'Jumada al-Thani',
+        'Rajab',
+        "Sha'ban",
+        'Ramadan',
+        'Shawwal',
+        "Dhu al-Qi'dah",
+        'Dhu al-Hijjah'
+    ];
+
+    const h = new Date(
+        now.getTime() + (D.hijriOffset || 0) * 864e5
+    );
+
+    try {
+        const formatter = new Intl.DateTimeFormat(
+            'en-u-ca-islamic-umalqura',
+            {
+                day: 'numeric',
+                month: 'numeric',
+                year: 'numeric'
+            }
+        );
+
+        const parts = formatter.formatToParts(h);
+
+        const day = parts.find(p => p.type === 'day').value;
+        const month = Number(parts.find(p => p.type === 'month').value);
+        const year = parts.find(p => p.type === 'year').value;
+
+        $('#hijriDate').textContent =
+            `${day} ${hijriMonths[month - 1]} ${year} AH`;
+
+    } catch (e) {
+        $('#hijriDate').textContent = 'Hijri date unavailable';
+    }
 }
+
 
 
 /* ---------- Google Sheet data (timings, announcements, Ramzan, Dua/Hadith, donate) ---------- */
@@ -701,6 +748,46 @@ function renderDonate() {
     if (bankInfo.children.length) {
         c.appendChild(bankInfo);
     }
+
+    // Donate extra photos (up to 6)
+    const photos = base.photos || [];
+
+    if (photos.length) {
+        const photoGrid = el('div', 'donate-photos');
+
+        photos.slice(0, 6).forEach(photo => {
+            const item = el('div', 'donate-photo-item');
+
+            const image = document.createElement('img');
+            image.src = safeUrl(photo.image);
+            image.alt = photo.name || 'Masjid Donation';
+            image.loading = 'lazy';
+
+            image.addEventListener('click', () => {
+                $('#lightboxImg').src = image.src;
+                $('#lightboxImg').alt = image.alt;
+
+                const dialog = $('#lightbox');
+                if (dialog.showModal) dialog.showModal();
+            });
+
+            item.appendChild(image);
+
+            if (photo.name) {
+                item.appendChild(
+                    el('div', 'donate-photo-name', photo.name)
+                );
+            }
+
+            if (image.src) {
+                photoGrid.appendChild(item);
+            }
+        });
+
+        if (photoGrid.children.length) {
+            c.appendChild(photoGrid);
+        }
+    }
 }
 /* ---------- Contact (shown only if filled) ---------- */
 function renderContact(){
@@ -717,49 +804,119 @@ function renderContact(){
   });
 }
 
-/* ---------- Feedback (sent to Gmail through FormSubmit) ---------- */
-function showMailFallback(box, email, name, message){
-  box.querySelectorAll('.mail-fallback').forEach(n => n.remove());
-  const body = `${message}\n\n${name ? '- ' + name : ''}`.trim();
-  const a = el('a', 'mail-fallback', t('fb_email_app'));
-  a.href = `mailto:${email}?subject=${encodeURIComponent('Masjid-e-Nadeema website feedback')}&body=${encodeURIComponent(body)}`;
-  a.style.display = 'inline-block'; a.style.marginTop = '8px'; a.style.fontWeight = '600';
-  box.appendChild(document.createElement('br')); box.appendChild(a);
+/* ---------- Feedback (Fast FormSubmit) ---------- */
+
+/* ---------- Feedback (Optimized Fast Submit) ---------- */
+
+function showMailFallback(box, email, name, message) {
+    box.querySelectorAll('.mail-fallback').forEach(n => n.remove());
+
+    const body = `${message}\n\n${name ? '- ' + name : ''}`.trim();
+
+    const a = el('a', 'mail-fallback', t('fb_email_app'));
+    a.href = `mailto:${email}?subject=${encodeURIComponent('Masjid-e-Nadeema website feedback')}&body=${encodeURIComponent(body)}`;
+
+    a.style.display = 'inline-block';
+    a.style.marginTop = '8px';
+    a.style.fontWeight = '600';
+
+    box.appendChild(document.createElement('br'));
+    box.appendChild(a);
 }
-function initFeedback(){
-  const form = $('#feedbackForm'), status = $('#fbStatus'), btn = $('#fbSend');
-  const setStatus = (msg, cls) => { status.textContent = msg; status.className = 'small ' + (cls || ''); };
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    if ($('#fbHoney').value) return;                       // bot trap
-    const message = $('#fbMsg').value.trim();
-    const name = $('#fbName').value.trim();
-    if (!message){ setStatus(t('fb_empty'), 'err'); return; }
-    const email = (D.feedbackEmail || '').trim();
-    const dbg = d => ((['localhost','127.0.0.1'].includes(location.hostname) || /[?&]debug/.test(location.search)) ? ' [' + d + ']' : '');
-    if (!email || email.startsWith('yourname@')){ console.warn('Set feedbackEmail in data.json'); setStatus(t('fb_error') + dbg('feedbackEmail not set in data.json'), 'err'); return; }
-    btn.disabled = true; setStatus(t('sending'));
-    try {
-      const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(email), {
-        method: 'POST',
-        headers: { 'Content-Type':'application/json', 'Accept':'application/json' },
-        body: JSON.stringify({
-          name: name || 'Anonymous',
-          message,
-          _subject: 'Masjid-e-Nadeema website feedback',
-          _template: 'table',
-          _captcha: 'false'
-        })
-      });
-      const data = await res.json().catch(() => ({}));
-      console.log('FormSubmit response:', res.status, data);
-      if (res.ok && (data.success === true || data.success === 'true')){
-        setStatus(t('sent'), 'ok'); form.reset();
-      } else { setStatus(t('fb_error') + dbg(data.message || ('HTTP ' + res.status)), 'err'); showMailFallback(status, email, name, message); }
-    } catch(err){ console.error('Feedback error:', err); setStatus(t('fb_error') + dbg(String(err)), 'err'); showMailFallback(status, email, name, message); }
-    btn.disabled = false;
-  });
+
+function initFeedback() {
+    const form = $('#feedbackForm');
+    const status = $('#fbStatus');
+    const btn = $('#fbSend');
+
+    if (!form || !status || !btn) return;
+
+    let sending = false;
+
+    const setStatus = (msg, cls) => {
+        status.textContent = msg;
+        status.className = 'small ' + (cls || '');
+    };
+
+    form.addEventListener('submit', async e => {
+        e.preventDefault();
+
+        if (sending) return;
+        if ($('#fbHoney').value) return;
+
+        const message = $('#fbMsg').value.trim();
+        const name = $('#fbName').value.trim();
+
+        if (!message) {
+            setStatus(t('fb_empty'), 'err');
+            return;
+        }
+
+        const email = (D.feedbackEmail || '').trim();
+
+        if (!email || email.startsWith('yourname@')) {
+            setStatus(t('fb_error'), 'err');
+            return;
+        }
+
+        sending = true;
+        btn.disabled = true;
+
+        const oldText = btn.textContent;
+        btn.textContent = t('sending');
+        setStatus(t('sending'));
+
+        const payload = {
+            name: name || 'Anonymous',
+            message,
+            _subject: 'Masjid-e-Nadeema website feedback',
+            _template: 'table',
+            _captcha: 'false'
+        };
+
+        try {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 900000);
+
+            const request = fetch(
+                'https://formsubmit.co/ajax/' + encodeURIComponent(email),
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload),
+                    signal: controller.signal
+                }
+            );
+
+            const res = await request;
+            clearTimeout(timeout);
+
+            const data = await res.json().catch(() => ({}));
+
+            if (res.ok && (data.success === true || data.success === 'true')) {
+                setStatus(t('sent'), 'ok');
+                form.reset();
+            } else {
+                setStatus(t('fb_error'), 'err');
+                showMailFallback(status, email, name, message);
+            }
+
+        } catch (err) {
+            console.error('Feedback error:', err);
+            setStatus(t('fb_error'), 'err');
+            showMailFallback(status, email, name, message);
+
+        } finally {
+            sending = false;
+            btn.disabled = false;
+            btn.textContent = oldText;
+        }
+    });
 }
+
 
 /* ---------- Share and install ---------- */
 function initShareInstall(){
