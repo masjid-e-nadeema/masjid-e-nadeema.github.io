@@ -586,16 +586,13 @@ dialog {
 .upi-row {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 8px;
     flex-wrap: wrap;
-    text-align: center;
 }
 
 .upi-text {
     font-weight: 600;
     overflow-wrap: anywhere;
-    text-align: center;
 }
 
 .bank-info {

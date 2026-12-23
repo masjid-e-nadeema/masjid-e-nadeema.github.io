@@ -5,13 +5,13 @@
   "mapQuery": "Masjid-e-Nadeema, Nadeem Colony, Tolichowki, Hyderabad",
   "lat": 17.4,
   "lng": 78.41,
-  "hijriOffset": -1,
+  "hijriOffset": 0,
   "nextPrayerAfterMinutes": 10,
   "sampleTimings": false,
   "maghrib": {
     "auto": true,
-    "offsetMinutes": 7,
-    "gapMinutes": 3
+    "offsetMinutes": 3,
+    "gapMinutes": 7
   },
   "timings": {
     "fajr": {
@@ -34,7 +34,7 @@
       "azaan": "19:30",
       "salah": "19:45"
     },
-    "jummah ": {
+    "jumuah": {
       "azaan": "12:40",
       "salah": "13:40"
     }
@@ -113,5 +113,5 @@
     }
   ],
   "sheetId": "1JUGVs0qFrBYAiHLQWFXZxE-BEGGVnyBxXjh-821c_xk",
-  "sheetPublishUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS968G5hg8PAguBKQ6aRuN4s_lJTzvN7Vqbh38U2Jld2xPSWkJO35WL3QayoR_Kl9GPrZBrvKscUAng/pubhtml"
+  "sheetPublishUrl": ""
 }
