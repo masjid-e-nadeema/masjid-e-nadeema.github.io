@@ -704,6 +704,7 @@ function renderDonate() {
     }
 
     // UPI details
+
     if (d.upi) {
         const info = el('div', 'donate-info');
 
@@ -720,13 +721,27 @@ function renderDonate() {
         upiRow.appendChild(cp);
 
         const pay = el('a', 'btn small-btn', t('pay_upi'));
-        pay.href = `upi://pay?pa=${encodeURIComponent(d.upi)}&pn=${encodeURIComponent(d.payee)}&cu=INR`;
+
+        const params = new URLSearchParams({
+            pa: d.upi,
+            pn: d.payee,
+            cu: 'INR'
+        });
+
+        pay.href = 'upi://pay?' + params.toString();
+
+        pay.addEventListener('click', function (e) {
+            if (!d.upi) {
+                e.preventDefault();
+                toast('UPI ID not available');
+            }
+        });
+
         upiRow.appendChild(pay);
 
         info.appendChild(upiRow);
         c.appendChild(info);
     }
-
     // Bank details
     const bankInfo = el('div', 'bank-info');
 
