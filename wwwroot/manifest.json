@@ -1,15 +1,22 @@
 {
+  "id": "/",
   "name": "Masjid-e-Nadeema",
   "short_name": "Nadeema",
-  "description": "Masjid-e-Nadeema, Nadeem Colony, Tolichowki, Hyderabad",
+  "description": "Masjid-e-Nadeema, Nadeem Colony, Tolichowki, Hyderabad. Namaz timings, Eid and Ramzan, donate and more.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
+  "lang": "en",
   "background_color": "#0F3D2E",
   "theme_color": "#0F3D2E",
+  "categories": ["lifestyle", "utilities"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Namaz timings", "short_name": "Timings", "url": "./#timings" }
   ]
 }

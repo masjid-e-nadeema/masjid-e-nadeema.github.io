@@ -855,6 +855,7 @@ form input[type=text], form textarea {
     }
 }
 
+
 /* ---- Dark mode: Black and Gold ---- */
 [data-theme="dark"] {
     --bg: #0B0B0B;
@@ -916,3 +917,149 @@ form input[type=text], form textarea {
         border-color: var(--gold);
         color: var(--gold)
     }
+
+/* ==========================================
+   DEEP SAGE GREEN & CHAMPAGNE GOLD
+   Premium Dark Islamic Theme
+========================================== */
+
+/*[data-theme="dark"] {
+    --bg: #263A32;
+    --card: #344B40;
+    --soft: #3D5549;
+    --cream: #455C4D;
+    --ink: #F1EBDD;
+    --sub: #C1C5B3;
+    --line: #53695A;
+    --green: #263A32;
+    --gold: #C5AA70;
+    --on-gold: #263A32;
+}*/
+
+    /* Header */
+    /*[data-theme="dark"] .top {
+        background: #263A32;
+        color: #F1EBDD;
+        border-bottom: 1px solid #53695A;
+    }*/
+
+    /* Hero */
+    /*[data-theme="dark"] .hero {
+        background: #344B40;
+        color: #F1EBDD;
+    }
+
+        [data-theme="dark"] .hero p {
+            color: #C1C5B3;
+        }*/
+
+    /* Countdown */
+    /*[data-theme="dark"] .countdown {
+        background: #263A32;
+        color: #F1EBDD;
+        border: 1px solid #C5AA70;
+        border-radius: 16px;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+    }
+
+        [data-theme="dark"] .countdown small,
+        [data-theme="dark"] .cd-sub {
+            color: #C1C5B3;
+        }*/
+
+    /* Prayer Rows */
+    /*[data-theme="dark"] .tmrow {
+        background: #344B40;
+        color: #F1EBDD;
+        border-bottom: 1px solid #53695A;
+    }
+
+        [data-theme="dark"] .tmrow b.salah {
+            color: #D8BD80;
+        }*/
+
+        /* Jumuah */
+        /*[data-theme="dark"] .tmrow.jumuah {
+            background: #C5AA70;
+            color: #263A32;
+            border-radius: 10px;
+        }
+
+            [data-theme="dark"] .tmrow.jumuah b.salah {
+                color: #263A32;
+            }*/
+
+    /* Cards */
+    /*[data-theme="dark"] .card,
+    [data-theme="dark"] .bank-info {
+        background: #344B40;
+        color: #F1EBDD;
+        border: 1px solid #53695A;
+        border-radius: 14px;
+        box-shadow: 0 5px 16px rgba(0,0,0,0.10);
+    }*/
+
+    /* Solid Buttons */
+    /*[data-theme="dark"] .btn.solid {
+        background: #C5AA70;
+        color: #263A32;
+        border: 1px solid #C5AA70;
+        border-radius: 10px;
+        font-weight: 600;
+    }*/
+
+    /* Outline Buttons */
+    /*[data-theme="dark"] .btn.outline {
+        background: transparent;
+        border: 1px solid #C5AA70;
+        color: #D8BD80;
+        border-radius: 10px;
+    }*/
+
+    /* Footer */
+    /*[data-theme="dark"] .foot {
+        background: #1F3029;
+        color: #C1C5B3;
+        border-top: 1px solid #53695A;
+    }*/
+
+    /* Headings */
+    /*[data-theme="dark"] h1,
+    [data-theme="dark"] h2,
+    [data-theme="dark"] h3 {
+        color: #F1EBDD;
+    }*/
+
+    /* Paragraph */
+    /*[data-theme="dark"] p {
+        color: #C1C5B3;
+    }*/
+
+    /* Links */
+    /*[data-theme="dark"] a {
+        color: #D8BD80;
+    }*/
+
+    /* Inputs */
+    /*[data-theme="dark"] input,
+    [data-theme="dark"] select,
+    [data-theme="dark"] textarea {
+        background: #344B40;
+        color: #F1EBDD;
+        border: 1px solid #53695A;
+        border-radius: 8px;
+    }*/
+
+    /* Selection */
+    /*[data-theme="dark"] ::selection {
+        background: #C5AA70;
+        color: #263A32;
+    }*/
+
+    /* Smooth Transitions */
+    /*[data-theme="dark"] .card,
+    [data-theme="dark"] .countdown,
+    [data-theme="dark"] .btn,
+    [data-theme="dark"] .tmrow {
+        transition: all 0.25s ease;
+    }*/
