@@ -579,27 +579,20 @@ dialog {
 .donate-info {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
     gap: 8px;
     min-width: 0;
-    width: 100%;
 }
 
 .upi-row {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 8px;
     flex-wrap: wrap;
-    text-align: center;
-    width: 100%;
 }
 
 .upi-text {
     font-weight: 600;
     overflow-wrap: anywhere;
-    text-align: center;
 }
 
 .bank-info {
