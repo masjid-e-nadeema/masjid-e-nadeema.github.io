@@ -705,6 +705,7 @@ function renderDonate() {
 
     // UPI details
 
+
     if (d.upi) {
         const info = el('div', 'donate-info');
 
@@ -722,29 +723,22 @@ function renderDonate() {
 
         const pay = el('a', 'btn small-btn', t('pay_upi'));
 
-        const params = new URLSearchParams({
-            pa: d.upi,
-            pn: d.payee,
-            cu: 'INR'
-        });
+        const params = new URLSearchParams();
+        params.set('pa', d.upi.trim());
+        params.set('pn', d.payee || 'Masjid-e-Nadeema');
+        params.set('cu', 'INR');
 
         pay.href = 'upi://pay?' + params.toString();
-        pay.setAttribute('target', '_self');
-        pay.setAttribute('rel', 'noopener');
-
-        pay.addEventListener('click', function (e) {
-            if (!d.upi) {
-                e.preventDefault();
-                toast('UPI ID not available');
-            }
-        });
+        pay.target = '_self';
+        pay.rel = 'noopener';
 
         upiRow.appendChild(pay);
-
         info.appendChild(upiRow);
         c.appendChild(info);
     }
-    // Bank details
+
+
+// Bank details
     const bankInfo = el('div', 'bank-info');
 
     [
