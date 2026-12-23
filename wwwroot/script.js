@@ -729,6 +729,8 @@ function renderDonate() {
         });
 
         pay.href = 'upi://pay?' + params.toString();
+        pay.setAttribute('target', '_self');
+        pay.setAttribute('rel', 'noopener');
 
         pay.addEventListener('click', function (e) {
             if (!d.upi) {
