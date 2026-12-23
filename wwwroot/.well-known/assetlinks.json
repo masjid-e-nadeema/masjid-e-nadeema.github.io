@@ -1,0 +1,10 @@
+﻿[
+  {
+    "relation": [ "delegate_permission/common.handle_all_urls" ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.masjid_e_nadeema.twa",
+      "sha256_cert_fingerprints": [ "43:8E:8C:8A:9A:A7:D2:50:B3:D0:1E:41:96:D7:26:1F:58:AB:AE:C0:92:62:16:9D:55:C2:77:0F:76:3E:B8:29" ]
+    }
+  }
+]
