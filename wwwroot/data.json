@@ -5,7 +5,7 @@
   "mapQuery": "Masjid-e-Nadeema, Nadeem Colony, Tolichowki, Hyderabad",
   "lat": 17.4,
   "lng": 78.41,
-  "hijriOffset": 0,
+  "hijriOffset": -1,
   "nextPrayerAfterMinutes": 10,
   "sampleTimings": false,
   "maghrib": {
