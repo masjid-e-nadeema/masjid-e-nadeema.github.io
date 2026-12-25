@@ -43,3 +43,89 @@ function addDonatePhotos() {
         addDonatePhotos();
     };
 })();
+
+
+/* 3. HIJRI DATE FOR INDIA (moon sighting)
+   - The first day of each Islamic month comes from the Google Sheet tab "Hijri"
+     (columns: year, month, month_name, starts_on).
+   - The Islamic day changes at Maghrib.
+   - If the sheet has no month for today, the Umm al-Qura calendar + hijriOffset (data.json) is used. */
+var HIJRI_NAMES_U = {
+  en: ['Muharram','Safar',"Rabi' al-Awwal","Rabi' al-Thani",'Jumada al-Awwal','Jumada al-Thani','Rajab',"Sha'ban",'Ramadan','Shawwal',"Dhu al-Qi'dah",'Dhu al-Hijjah'],
+  ur: ['محرم','صفر','ربیع الاول','ربیع الثانی','جمادی الاول','جمادی الثانی','رجب','شعبان','رمضان','شوال','ذیقعدہ','ذوالحجہ'],
+  hi: ['मुहर्रम','सफ़र','रबी-उल-अव्वल','रबी-उस-सानी','जमादी-उल-अव्वल','जमादी-उस-सानी','रजब','शाबान','रमज़ान','शव्वाल','ज़ुल-क़ादा','ज़ुल-हिज्जा'],
+  te: ['ముహర్రం','సఫర్','రబీ ఉల్ అవ్వల్','రబీ ఉస్ సానీ','జమాదిల్ అవ్వల్','జమాదిస్ సానీ','రజబ్','షాబాన్','రమజాన్','షవ్వాల్','జిల్‌ఖాదా','జిల్‌హిజ్జా'],
+  ar: ['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة']
+};
+var HIJRI_SUFFIX_U = { en:'AH', ur:'ھ', hi:'हिजरी', te:'హిజ్రీ', ar:'هـ' };
+
+function parseDayU(v){                       // "2027-01-09" or "09/01/2027" -> day number
+  v = String(v || '').trim();
+  let m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(v);
+  if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5;
+  m = /^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/.exec(v);
+  if (m) return Date.UTC(+m[3], +m[2] - 1, +m[1]) / 864e5;
+  return null;
+}
+var HIJRI_DEFAULT_U = [{ year:1448, month:7, start: parseDayU('2026-12-11') }];   // Rajab 1448 began on 11 Dec 2026 in India
+
+/* the sheet tab "Hijri" is read together with the other tabs; Announcements and Dua_Hadith are no longer needed */
+for (let i = TABS.length - 1; i >= 0; i--){ if (TABS[i][0] === 'announcements' || TABS[i][0] === 'duaHadith') TABS.splice(i, 1); }
+TABS.push(['hijriTable', 'Hijri', 5]);
+
+(function(){
+  const baseParseTab = parseTab;
+  parseTab = function(name, rows){
+    if (name !== 'hijriTable') return baseParseTab(name, rows);
+    const out = [];
+    rows.forEach(function(r, i){
+      if (i === 0 && isNaN(parseInt(cell(r,0), 10))) return;                  // header row
+      const year = parseInt(cell(r,0), 10), month = parseInt(cell(r,1), 10), start = parseDayU(cell(r,3));
+      if (year && month >= 1 && month <= 12 && start != null) out.push({ year: year, month: month, start: start });
+    });
+    out.sort(function(a, b){ return a.start - b.start; });
+    return out;
+  };
+
+  function dayNumberU(d){ return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; }
+  function afterMaghribU(now){
+    const mg = tmFor(now).maghrib;
+    const t0 = mg && at(now, mg.azaan);
+    return !!t0 && now >= t0;
+  }
+
+  function hijriIndiaU(now){
+    const plus = afterMaghribU(now) ? 1 : 0;                                   // Islamic day starts at Maghrib
+    const eff = dayNumberU(now) + plus;
+    const table = (S.hijriTable && S.hijriTable.length) ? S.hijriTable : HIJRI_DEFAULT_U;
+    let cur = null;
+    table.forEach(function(e){ if (e.start <= eff) cur = e; });
+    if (cur){
+      const day = eff - cur.start + 1;
+      if (day >= 1 && day <= 30) return { day: day, month: cur.month, year: cur.year };
+    }
+    // no month entered for today: Umm al-Qura calendar with hijriOffset
+    try {
+      const h = new Date(now.getTime() + ((D.hijriOffset || 0) + plus) * 864e5);
+      const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day:'numeric', month:'numeric', year:'numeric' }).formatToParts(h);
+      const get = function(t){ return parts.find(function(p){ return p.type === t; }).value; };
+      return { day: Number(get('day')), month: Number(get('month')), year: get('year') };
+    } catch(e){ return null; }
+  }
+
+  const baseRenderDates = renderDates;
+  renderDates = function(){
+    baseRenderDates();
+    if (!D) return;
+    const box = document.querySelector('#hijriDate');
+    const h = box && hijriIndiaU(new Date());
+    if (!h) return;
+    const names = HIJRI_NAMES_U[lang] || HIJRI_NAMES_U.en;
+    box.textContent = h.day + ' ' + names[h.month - 1] + ' ' + h.year + ' ' + (HIJRI_SUFFIX_U[lang] || 'AH');
+  };
+
+  const baseLoadSheet = loadSheet;                                             // redraw the date after the sheet loads
+  loadSheet = async function(){ const r = await baseLoadSheet.apply(this, arguments); renderDates(); return r; };
+
+  setInterval(function(){ if (D) renderDates(); }, 60000);                     // check every minute (for Maghrib)
+})();
