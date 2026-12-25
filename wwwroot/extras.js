@@ -129,3 +129,42 @@ TABS.push(['hijriTable', 'Hijri', 5]);
 
   setInterval(function(){ if (D) renderDates(); }, 60000);                     // check every minute (for Maghrib)
 })();
+
+/* 4. LIVE CLOCK in the top banner (12-hour, with seconds) */
+(function(){
+  Object.assign(I18N.en, { current_time:'Current time' });
+  Object.assign(I18N.ur, { current_time:'موجودہ وقت' });
+  Object.assign(I18N.hi, { current_time:'अभी का समय' });
+  Object.assign(I18N.te, { current_time:'ప్రస్తుత సమయం' });
+  Object.assign(I18N.ar, { current_time:'الوقت الآن' });
+
+  const css = document.createElement('style');
+  css.textContent =
+    '.live-clock{display:inline-block;margin:12px auto 6px;padding:8px 20px;border-radius:12px;border:1px solid var(--gold);background:rgba(0,0,0,.28);text-align:center}' +
+    '.live-clock .lc-label{color:#cfe3d9;font-size:10px;letter-spacing:1px;text-transform:uppercase}' +
+    '.live-clock .lc-time{color:#fff;font-size:30px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;direction:ltr}' +
+    '.live-clock .lc-ap{color:var(--gold);font-size:14px;font-weight:600}' +
+    '[data-theme="dark"] .live-clock .lc-label{color:var(--sub)}';
+  document.head.appendChild(css);
+
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  const box = document.createElement('div');
+  box.className = 'live-clock';
+  box.innerHTML = '<div class="lc-label" id="lcLabel"></div><div class="lc-time"><span id="lcTime">--:--:--</span> <span class="lc-ap" id="lcAp"></span></div>';
+  const anchor = hero.querySelector('.dates') || hero.querySelector('.hero-btns');
+  if (anchor) hero.insertBefore(box, anchor); else hero.appendChild(box);
+
+  function pad(n){ return String(n).padStart(2, '0'); }
+  function tickClock(){
+    const d = new Date();
+    let h = d.getHours();
+    const ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    document.getElementById('lcTime').textContent = pad(h) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    document.getElementById('lcAp').textContent = ap;
+    document.getElementById('lcLabel').textContent = t('current_time');
+  }
+  tickClock();
+  setInterval(tickClock, 1000);
+})();
