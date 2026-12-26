@@ -168,3 +168,55 @@ TABS.push(['hijriTable', 'Hijri', 5]);
   tickClock();
   setInterval(tickClock, 1000);
 })();
+
+/* 5. AUTOMATIC REFRESH - the page updates itself, no need to press refresh.
+      - sheet data, dates and timings are re-read when you come back to the page, when the internet returns, and every 5 minutes
+      - if a new version of the website is published, the page reloads itself (only when you are not typing) */
+(function(){
+  const FILES = ['index.html', 'script.js', 'extras.js', 'style.css'];
+  let signature = null, lastRun = 0, busy = false;
+
+  async function siteSignature(){
+    const parts = [];
+    for (const f of FILES){
+      try {
+        const r = await fetch(f + '?_=' + Date.now(), { method:'HEAD', cache:'no-store' });
+        parts.push(r.headers.get('etag') || r.headers.get('last-modified') || '');
+      } catch(e){ return null; }
+    }
+    const sig = parts.join('|');
+    return /[^|]/.test(sig) ? sig : null;
+  }
+
+  function userIsBusy(){
+    const msg = document.querySelector('#fbMsg'), nm = document.querySelector('#fbName');
+    return !!((msg && msg.value) || (nm && nm.value) || document.querySelector('dialog[open]'));
+  }
+
+  async function refreshNow(){
+    if (typeof D === 'undefined' || !D || busy) return;
+    busy = true; lastRun = Date.now();
+    try {
+      await loadSheet();
+      renderDates(); renderTimings(); renderRamzan(); renderDonate(); tick();
+      const sig = await siteSignature();
+      if (sig){
+        if (signature === null) signature = sig;
+        else if (sig !== signature && !userIsBusy()){
+          let last = 0; try { last = +sessionStorage.getItem('autoReloadAt') || 0; } catch(e){}
+          if (Date.now() - last > 30 * 60 * 1000){            // at most once in 30 minutes
+            try { sessionStorage.setItem('autoReloadAt', String(Date.now())); } catch(e){}
+            location.reload();
+          }
+        }
+      }
+    } catch(e){ console.warn('Auto refresh failed', e); }
+    finally { busy = false; }
+  }
+
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && Date.now() - lastRun > 30000) refreshNow(); });
+  window.addEventListener('focus', function(){ if (Date.now() - lastRun > 30000) refreshNow(); });
+  window.addEventListener('online', refreshNow);
+  setInterval(function(){ if (!document.hidden) refreshNow(); }, 5 * 60 * 1000);
+  setTimeout(function(){ siteSignature().then(function(s){ if (s && signature === null) signature = s; }); }, 3000);   // remember this version
+})();
