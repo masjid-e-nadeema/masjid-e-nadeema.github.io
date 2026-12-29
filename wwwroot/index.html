@@ -18,29 +18,54 @@
 
     <header class="top">
         <div class="brand">
-            <img src="icons/icon.svg" alt="" width="36" height="36">
+            <img src="icons/icon.svg" alt="Masjid Logo" width="42" height="42">
+
             <div>
                 <div class="brand-en" id="brandEn">Masjid-e-Nadeema</div>
                 <div class="brand-ur" id="brandUr">مسجد ندیمہ</div>
             </div>
         </div>
+
         <div class="top-actions">
-            <button id="themeBtn" class="icon-btn" aria-label="Dark mode" data-i18n-aria="dark_mode">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" /></svg>
+            <button id="themeBtn" class="icon-btn"
+                    aria-label="Dark mode" data-i18n-aria="dark_mode">
+                <svg viewBox="0 0 24 24" width="20" height="20"
+                     fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" />
+                </svg>
             </button>
         </div>
     </header>
 
     <section class="hero">
         <div class="bismillah">بسم اللہ الرحمن الرحیم</div>
+
         <h1 id="heroName">Masjid-e-Nadeema</h1>
-        <p id="heroAddress">Nadeem Colony, Tolichowki, Hyderabad</p>
-        <p class="dates"><span id="hijriDate"></span><br><span id="gregDate"></span></p>
+
+        <p id="heroAddress">
+            Nadeem Colony, Tolichowki, Hyderabad
+        </p>
+
+        <div class="hero-dates">
+            <p class="dates">
+                <span id="hijriDate"></span>
+                <br>
+                <span id="gregDate"></span>
+            </p>
+        </div>
+
         <div class="hero-btns">
-            <a class="btn gold" href="#timings" data-i18n="nav_timings">Namaz timings</a>
-            <a class="btn ghost" id="directionsBtn" href="#" target="_blank" rel="noopener" data-i18n="directions">Directions</a>
+            <a class="btn gold" href="#timings" data-i18n="nav_timings">
+                Namaz timings
+            </a>
+
+            <a class="btn ghost" id="directionsBtn" href="#"
+               target="_blank" rel="noopener" data-i18n="directions">
+                Directions
+            </a>
         </div>
     </section>
+
 
     <main>
 
@@ -68,6 +93,29 @@
         <section class="block" id="ramzanBlock">
             <h2 data-i18n="eid_ramzan">Eid and Ramzan</h2>
             <div class="grid2" id="ramzanGrid"></div>
+        </section>
+
+        <!-- Announcements -->
+        <section id="announcements" class="section">
+            <div class="container">
+                <h2>Announcements</h2>
+
+                <div class="grid">
+                    <div class="cream">
+                        <b>Every Thursday</b>
+                        <span class="muted small">
+                            Tablighi Ijtema from Maghrib to Isha
+                        </span>
+                    </div>
+
+                    <div class="cream">
+                        <b>Every Sunday</b>
+                        <span class="muted small">
+                            Darse Hadees after Maghrib
+                        </span>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <section class="block">
@@ -108,22 +156,45 @@
         </section>
 
     </main>
-
     <footer class="foot">
+        <div class="footer-icon">✦</div>
+
         <div id="footName">Masjid-e-Nadeema</div>
-        <div class="small" id="footAddr">Nadeem Colony, Tolichowki, Hyderabad</div>
-        <div class="small site-version" style="opacity:.55;margin-top:6px">
-            <script>
-                                    document.write(
-                                      new Date().toLocaleDateString('en-GB', {
-                                        day: 'numeric',
-                                        month: 'long',
-                                        year: 'numeric'
-                                      })
-                                    );
-            </script>
+
+        <div class="small" id="footAddr">
+            Nadeem Colony, Tolichowki, Hyderabad
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="site-version" id="lastUpdated">
+            Last Updated: Loading...
         </div>
     </footer>
+
+    <script>
+                    // Get actual latest GitHub commit date
+                    fetch('https://api.github.com/repos/masjid-e-nadeema/masjid-e-nadeema.github.io/commits?per_page=1')
+                        .then(response => {
+                            if (!response.ok) throw new Error('Date unavailable');
+                            return response.json();
+                        })
+                        .then(data => {
+                            const date = new Date(data[0].commit.committer.date);
+
+                            document.getElementById('lastUpdated').textContent =
+                                'Last Updated: ' +
+                                date.toLocaleDateString('en-GB', {
+                                    day: 'numeric',
+                                    month: 'long',
+                                    year: 'numeric'
+                                });
+                        })
+                        .catch(() => {
+                            document.getElementById('lastUpdated').textContent =
+                                'Last Updated';
+                        });
+    </script>
 
     <dialog id="lightbox"><img id="lightboxImg" alt=""><button class="btn small-btn" id="lightboxClose" data-i18n="close">Close</button></dialog>
     <div id="toast" class="toast" role="status"></div>

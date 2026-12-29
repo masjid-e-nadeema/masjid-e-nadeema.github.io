@@ -418,31 +418,6 @@ h3 {
     transition: transform .2s linear
 }
 
-/* gallery */
-.ph, .gal {
-    background: var(--soft);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    height: 110px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--sub);
-    font-size: 13px;
-    overflow: hidden;
-    padding: 0
-}
-
-    .gal img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block
-    }
-
-.gal {
-    cursor: pointer
-}
 
 dialog {
     border: 0;
@@ -457,36 +432,22 @@ dialog {
     dialog::backdrop {
         background: rgba(0,0,0,.7)
     }
-
-    dialog img {
-        max-width: 100%;
-        max-height: 75vh;
-        border-radius: 8px;
-        display: block;
-        margin: 0 auto 8px
-    }
-
-/* Gallery - 6 photos per row */
-#galleryGrid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 10px;
-    width: 100%;
+dialog {
+    margin: auto !important;
+    text-align: center !important;
 }
 
-    #galleryGrid .gal {
-        width: 100%;
-        height: 110px;
-        min-width: 0;
-        cursor: pointer;
+    dialog img {
+        display: block !important;
+        width: auto !important;
+        max-width: 100% !important;
+        max-height: 75vh !important;
+        height: auto !important;
+        object-fit: contain !important;
+        object-position: center center !important;
+        margin: 0 auto 8px !important;
+        border-radius: 12px !important;
     }
-
-        #galleryGrid .gal img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
 /* Tablet */
 @media (max-width: 900px) {
     #galleryGrid {
@@ -501,79 +462,6 @@ dialog {
     }
 }
 
-
-
-/* donate */
-.donate-row {
-    display: flex;
-    gap: 14px;
-    align-items: center;
-    margin-bottom: 10px;
-    flex-wrap: wrap
-}
-
-dialog img {
-    max-width: 100%;
-    max-height: 75vh;
-    border-radius: 8px;
-    display: block;
-    margin: 0 auto 8px;
-    object-fit: contain;
-}
-.donate-row img {
-    width: 120px;
-    height: 120px;
-    object-fit: cover;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: #fff;
-    cursor: pointer;
-    display: block;
-}
-dialog {
-    margin: auto;
-}
-#donateCard > img.donate-img,
-#donateCard .donate-row img {
-    width: 100% !important;
-    max-width: 300px !important;
-    height: 300px !important;
-    min-width: 300px;
-    object-fit: contain !important;
-    display: block;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: #fff;
-    cursor: pointer;
-}
-
-#donateCard > img.donate-img {
-    margin: 0 auto 14px;
-}
-
-#donateCard .donate-row {
-    justify-content: center;
-}
-
-#donateCard {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-}
-
-    #donateCard > img.donate-img,
-    #donateCard .donate-row img {
-        width: 220px !important;
-        height: 220px !important;
-        object-fit: contain !important;
-        margin: 0 !important;
-    }
-
-    #donateCard .donate-row {
-        display: contents;
-    }
 
 /* Donate payment details */
 .donate-info {
@@ -601,29 +489,110 @@ dialog {
     overflow-wrap: anywhere;
     text-align: center;
 }
+/* BANK DETAILS - ROYAL ISLAMIC GREEN */
+
 .bank-info {
     width: 100%;
-    margin-top: 12px;
-    padding: 12px;
-    background: var(--soft);
-    border: 1px solid var(--line);
-    border-radius: 10px;
+    margin-top: 14px;
+    padding: 18px;
+    background: #123D2D;
+    border: 1px solid #B99A5A;
+    border-radius: 14px;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.15);
+    color: #F5E8C6;
 }
 
+    /* Two-column layout */
+    .bank-info .bank-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    /* Each detail */
     .bank-info .kv {
-        margin: 6px 0;
+        margin: 0;
+        padding: 12px;
+        background: #1B563E;
+        border: 1px solid rgba(185, 154, 90, 0.55);
+        border-radius: 10px;
+        min-width: 0;
     }
 
+        /* Detail labels */
+        .bank-info .kv span {
+            display: block;
+            color: #D9BD7A;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
 
-.kv {
-    font-size: 14px;
-    margin-top: 4px
+        /* Detail values */
+        .bank-info .kv b {
+            display: block;
+            color: #F5F0E7;
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+    /* Account number full width */
+    .bank-info .account-number {
+        grid-column: 1 / -1;
+        background: #0D3325;
+        border: 1px solid #D9BD7A;
+    }
+
+        .bank-info .account-number b {
+            font-size: 19px;
+            letter-spacing: 1px;
+            color: #FFFFFF;
+        }
+
+/* Mobile */
+@media (max-width: 480px) {
+    .bank-info {
+        padding: 12px;
+    }
+
+        .bank-info .bank-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .bank-info .kv {
+            padding: 10px;
+        }
+
+            .bank-info .kv b {
+                font-size: 12px;
+            }
+
+        .bank-info .account-number b {
+            font-size: 18px;
+        }
+}
+.bank-info .bank-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
 }
 
-    .kv span {
-        color: var(--sub)
+.bank-info .kv {
+    font-size: 14px;
+    margin: 0 !important;
+    padding: 12px;
+    min-width: 0;
+}
+
+    .bank-info .kv span {
+        display: block;
+        color: #D9BD7A;
     }
 
+    .bank-info {
+        text-align: center;
+    }
 /* map */
 .map {
     border-radius: 14px;
@@ -820,48 +789,6 @@ form input[type=text], form textarea {
     font-size: 14px
 }
 
-/* Show photos properly (portrait photos are no longer cut into thin strips) */
-.gal {
-    height: auto;
-    aspect-ratio: 3/4
-}
-
-    .gal img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover
-    }
-
-.donate-img {
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    max-height: 420px;
-    object-fit: contain;
-    margin: 0 auto 12px;
-    background: var(--soft)
-}
-
-.cd-time.cd-text {
-    font-size: 22px;
-    letter-spacing: 0;
-    margin: 6px 0
-}
-
-/* ---- Gallery: 4 photos in one row on bigger screens (2 on phones) ---- */
-#galleryGrid {
-    display: grid !important;
-    grid-template-columns: repeat(2,1fr) !important;
-    gap: 8px
-}
-
-@media (min-width:600px) {
-    #galleryGrid {
-        grid-template-columns: repeat(4,1fr) !important
-    }
-}
-
-
 /* ---- Dark mode: Black and Gold ---- */
 [data-theme="dark"] {
     --bg: #0B0B0B;
@@ -924,148 +851,1189 @@ form input[type=text], form textarea {
         color: var(--gold)
     }
 
-/* ==========================================
-   DEEP SAGE GREEN & CHAMPAGNE GOLD
-   Premium Dark Islamic Theme
-========================================== */
 
-/*[data-theme="dark"] {
-    --bg: #263A32;
-    --card: #344B40;
-    --soft: #3D5549;
-    --cream: #455C4D;
-    --ink: #F1EBDD;
-    --sub: #C1C5B3;
-    --line: #53695A;
-    --green: #263A32;
-    --gold: #C5AA70;
-    --on-gold: #263A32;
-}*/
+/* =================================
+   ANNOUNCEMENTS - ROYAL ISLAMIC
+================================= */
 
-    /* Header */
-    /*[data-theme="dark"] .top {
-        background: #263A32;
-        color: #F1EBDD;
-        border-bottom: 1px solid #53695A;
-    }*/
+#announcements {
+    padding: 40px 0;
+    text-align: center;
+}
 
-    /* Hero */
-    /*[data-theme="dark"] .hero {
-        background: #344B40;
-        color: #F1EBDD;
+    #announcements h2 {
+        margin-bottom: 25px;
+        font-size: 32px;
+        text-align: center;
     }
 
-        [data-theme="dark"] .hero p {
-            color: #C1C5B3;
-        }*/
+    /* Announcement cards spacing */
 
-    /* Countdown */
-    /*[data-theme="dark"] .countdown {
-        background: #263A32;
-        color: #F1EBDD;
-        border: 1px solid #C5AA70;
-        border-radius: 16px;
-        box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+    #announcements .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        text-align: center;
     }
 
-        [data-theme="dark"] .countdown small,
-        [data-theme="dark"] .cd-sub {
-            color: #C1C5B3;
-        }*/
+    /* Dark Islamic Green Card */
 
-    /* Prayer Rows */
-    /*[data-theme="dark"] .tmrow {
-        background: #344B40;
-        color: #F1EBDD;
-        border-bottom: 1px solid #53695A;
+    #announcements .cream {
+        background: #123D2D !important;
+        color: #F5E8C6 !important;
+        border: 1px solid #B99A5A !important;
+        border-radius: 14px;
+        margin: 0;
+        padding: 22px 18px;
+        text-align: center;
+        box-shadow: 0 5px 16px rgba(0,0,0,0.15);
+        transition: all 0.3s ease;
     }
 
-        [data-theme="dark"] .tmrow b.salah {
-            color: #D8BD80;
-        }*/
+        /* Announcement Heading */
 
-        /* Jumuah */
-        /*[data-theme="dark"] .tmrow.jumuah {
-            background: #C5AA70;
-            color: #263A32;
-            border-radius: 10px;
+        #announcements .cream b {
+            display: block;
+            color: #D9BD7A !important;
+            font-size: 19px;
+            margin-bottom: 12px;
         }
 
-            [data-theme="dark"] .tmrow.jumuah b.salah {
-                color: #263A32;
-            }*/
+        /* Announcement Description */
 
-    /* Cards */
-    /*[data-theme="dark"] .card,
-    [data-theme="dark"] .bank-info {
-        background: #344B40;
-        color: #F1EBDD;
-        border: 1px solid #53695A;
-        border-radius: 14px;
-        box-shadow: 0 5px 16px rgba(0,0,0,0.10);
-    }*/
+        #announcements .cream .small {
+            color: #F3F0E7 !important;
+            font-size: 19px;
+            line-height: 1.7;
+        }
 
-    /* Solid Buttons */
-    /*[data-theme="dark"] .btn.solid {
-        background: #C5AA70;
-        color: #263A32;
-        border: 1px solid #C5AA70;
+        /* Hover Effect */
+
+        #announcements .cream:hover {
+            border-color: #D9BD7A !important;
+            transform: translateY(-3px);
+            box-shadow: 0 9px 22px rgba(0,0,0,0.22);
+        }
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    #announcements h2 {
+        font-size: 26px;
+    }
+
+    #announcements .cream .small {
+        font-size: 16px;
+    }
+}
+
+/* Donate photos - fixed 3 column layout */
+
+#donateCard .donate-photos {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px;
+    width: 100%;
+    flex: 0 0 100%;
+    margin-top: 15px;
+}
+
+#donateCard .donate-photo-item {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+    #donateCard .donate-photo-item img {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        height: 250px !important;
+        object-fit: cover !important;
+        display: block;
         border-radius: 10px;
-        font-weight: 600;
-    }*/
+    }
 
-    /* Outline Buttons */
-    /*[data-theme="dark"] .btn.outline {
-        background: transparent;
-        border: 1px solid #C5AA70;
-        color: #D8BD80;
+@media (max-width: 600px) {
+    #donateCard .donate-photos {
+        gap: 6px;
+    }
+
+    #donateCard .donate-photo-item img {
+        height: 160px !important;
+    }
+}
+
+/* Donate photos - proper size */
+#donateCard .donate-photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+    #donateCard .donate-photos img {
+        width: 100%;
+        height: 300px;
+        min-width: 0;
+        object-fit: cover;
         border-radius: 10px;
-    }*/
+        cursor: pointer;
+    }
 
-    /* Footer */
-    /*[data-theme="dark"] .foot {
-        background: #1F3029;
-        color: #C1C5B3;
-        border-top: 1px solid #53695A;
-    }*/
+@media (max-width: 600px) {
+    #donateCard .donate-photos img {
+        height: 160px;
+    }
+}
 
-    /* Headings */
-    /*[data-theme="dark"] h1,
-    [data-theme="dark"] h2,
-    [data-theme="dark"] h3 {
-        color: #F1EBDD;
-    }*/
 
-    /* Paragraph */
-    /*[data-theme="dark"] p {
-        color: #C1C5B3;
-    }*/
+/* GALLERY - 3 VERTICAL PHOTOS PER ROW */
 
-    /* Links */
-    /*[data-theme="dark"] a {
-        color: #D8BD80;
-    }*/
+#galleryGrid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+}
 
-    /* Inputs */
-    /*[data-theme="dark"] input,
-    [data-theme="dark"] select,
-    [data-theme="dark"] textarea {
-        background: #344B40;
-        color: #F1EBDD;
-        border: 1px solid #53695A;
-        border-radius: 8px;
-    }*/
+    #galleryGrid .gal {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 3 / 4 !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        border: 1px solid var(--line) !important;
+        border-radius: 10px !important;
+        background: var(--soft) !important;
+    }
 
-    /* Selection */
-    /*[data-theme="dark"] ::selection {
-        background: #C5AA70;
-        color: #263A32;
-    }*/
+        #galleryGrid .gal img {
+            display: block !important;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+        }
 
-    /* Smooth Transitions */
-    /*[data-theme="dark"] .card,
-    [data-theme="dark"] .countdown,
-    [data-theme="dark"] .btn,
-    [data-theme="dark"] .tmrow {
-        transition: all 0.25s ease;
-    }*/
+@media (max-width: 600px) {
+    #galleryGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+    }
+}
+
+/* DONATE MAIN PHOTOS - ROUNDED, FULL IMAGE */
+
+#donateCard .donate-images {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    width: 100% !important;
+    margin: 15px 0 !important;
+}
+    #donateCard .donate-images > img.donate-img {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        aspect-ratio: auto !important;
+        object-fit: contain !important;
+        object-position: center center !important;
+        justify-self: center !important;
+        border: 1px solid var(--line) !important;
+        border-radius: 14px !important;
+        background: var(--card) !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+/* =================================
+   MASJID E NADEEMA - ABOUT & COMMITTEE
+================================= */
+
+#committeeSection {
+    display: block;
+    width: 100%;
+    margin: 30px 0;
+}
+
+    /* Section Headings */
+    #committeeSection > h2 {
+        color: #145b43 !important;
+        text-align: center;
+        font-size: 25px;
+        font-weight: 800;
+        margin: 25px 0 20px;
+        letter-spacing: 0.5px;
+    }
+
+        #committeeSection > h2::after {
+            content: "";
+            display: block;
+            width: 65px;
+            height: 3px;
+            background: #c69b45;
+            margin: 10px auto 0;
+            border-radius: 5px;
+        }
+
+    /* About Card */
+    #committeeSection .about-card {
+        background: linear-gradient(135deg, #ffffff, #f1f8f4) !important;
+        border: 1px solid #d7e8de !important;
+        border-left: 5px solid #c69b45 !important;
+        border-radius: 15px !important;
+        padding: 24px !important;
+        box-shadow: 0 5px 20px rgba(0, 70, 45, 0.09) !important;
+        transition: all 0.3s ease !important;
+    }
+
+        /* About Hover */
+        #committeeSection .about-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 70, 45, 0.15) !important;
+            border-color: #c69b45 !important;
+        }
+
+        /* About Paragraph */
+        #committeeSection .about-card p {
+            color: #3d5148 !important;
+            font-size: 15px;
+            line-height: 2 !important;
+            text-align: justify !important;
+            margin: 0 0 16px !important;
+            font-weight: 400;
+        }
+
+            #committeeSection .about-card p:last-child {
+                margin-bottom: 0 !important;
+            }
+
+    /* Committee Member Cards */
+    #committeeSection .fx-committee {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        background: #fff !important;
+        border: 1px solid #e1eae4 !important;
+        border-left: 4px solid #c69b45 !important;
+        border-radius: 12px !important;
+        padding: 17px 20px !important;
+        margin-bottom: 13px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06) !important;
+        transition: all 0.3s ease !important;
+        cursor: pointer;
+    }
+
+        /* Committee Card Hover */
+        #committeeSection .fx-committee:hover {
+            transform: translateY(-5px);
+            border-color: #c69b45 !important;
+            box-shadow: 0 9px 22px rgba(21, 91, 67, 0.15) !important;
+        }
+
+        /* Member Name */
+        #committeeSection .fx-committee b {
+            color: #145b43 !important;
+            font-size: 16px;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        /* Name Hover */
+        #committeeSection .fx-committee:hover b {
+            color: #c69b45 !important;
+        }
+
+        /* Member Role */
+        #committeeSection .fx-committee .muted {
+            color: #777 !important;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* Call Button */
+        #committeeSection .fx-committee a.btn {
+            background: #145b43 !important;
+            color: white !important;
+            border-radius: 25px !important;
+            padding: 8px 18px !important;
+            white-space: nowrap;
+            transition: all 0.3s ease !important;
+        }
+
+            /* Call Hover */
+            #committeeSection .fx-committee a.btn:hover {
+                background: #c69b45 !important;
+                color: #fff !important;
+                transform: scale(1.06);
+                box-shadow: 0 4px 12px rgba(198, 155, 69, 0.3);
+            }
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    #committeeSection > h2 {
+        font-size: 21px;
+    }
+
+    #committeeSection .about-card {
+        padding: 17px !important;
+    }
+
+        #committeeSection .about-card p {
+            font-size: 14px;
+            line-height: 1.9 !important;
+        }
+
+    #committeeSection .fx-committee {
+        padding: 13px !important;
+    }
+
+        #committeeSection .fx-committee b {
+            font-size: 14px;
+        }
+}
+
+/* ==========================================
+   MASJID E NADEEMA - GLOBAL HOVER EFFECT
+   Premium Green & Gold Animation
+========================================== */
+
+/* Smooth Transition for All Cards */
+.card,
+.cream,
+.note,
+.tm,
+.tmrow,
+.countdown,
+.bank-info,
+.donate-photo-item,
+#galleryGrid .gal {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+    /* Global Card Hover */
+    .card:hover,
+    .cream:hover,
+    .note:hover,
+    .bank-info:hover {
+        transform: translateY(-4px);
+        border-color: var(--gold) !important;
+        box-shadow: 0 8px 22px rgba(15, 61, 46, 0.12);
+    }
+
+    /* Prayer Timings Hover */
+    .tm:hover,
+    .tmrow:not(.tmhead):hover {
+        transform: translateY(-3px);
+        border-color: var(--gold);
+        box-shadow: 0 5px 14px rgba(201, 162, 39, 0.18);
+    }
+
+    /* Countdown Hover */
+    .countdown:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+    }
+
+/* All Buttons Hover */
+.btn {
+    transition: all 0.3s ease !important;
+}
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 14px rgba(0, 0, 0, 0.15);
+        filter: brightness(1.08);
+    }
+
+/* Language Pills Hover */
+.pill {
+    transition: all 0.25s ease;
+}
+
+    .pill:hover {
+        border-color: var(--gold);
+        transform: translateY(-2px);
+    }
+
+/* Gallery Image Hover */
+#galleryGrid .gal {
+    cursor: pointer;
+}
+
+    #galleryGrid .gal img {
+        transition: transform 0.4s ease, filter 0.3s ease;
+    }
+
+    #galleryGrid .gal:hover img {
+        transform: scale(1.07);
+        filter: brightness(1.06);
+    }
+
+    #galleryGrid .gal:hover {
+        border-color: var(--gold) !important;
+        box-shadow: 0 7px 18px rgba(0, 0, 0, 0.16);
+    }
+
+/* Donate Images Hover */
+#donateCard .donate-images img,
+#donateCard .donate-photos img,
+.donate-img {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+    #donateCard .donate-images img:hover,
+    #donateCard .donate-photos img:hover,
+    .donate-img:hover {
+        transform: scale(1.025);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+/* Committee Hover */
+#committeeSection .fx-committee:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold) !important;
+    box-shadow: 0 9px 22px rgba(0, 0, 0, 0.12);
+}
+
+#committeeSection .fx-committee b {
+    transition: color 0.3s ease;
+}
+
+#committeeSection .fx-committee:hover b {
+    color: var(--gold) !important;
+}
+
+/* About Card Hover */
+#committeeSection .about-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold) !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Header Icons Hover */
+.icon-btn {
+    transition: all 0.25s ease;
+}
+
+    .icon-btn:hover {
+        color: var(--gold);
+        transform: scale(1.12);
+    }
+
+/* Smooth Hover for Links */
+a:not(.btn) {
+    transition: color 0.25s ease;
+}
+
+/* Dark Mode Hover Shadows */
+[data-theme="dark"] .card:hover,
+[data-theme="dark"] .cream:hover,
+[data-theme="dark"] .note:hover,
+[data-theme="dark"] .bank-info:hover,
+[data-theme="dark"] .tm:hover,
+[data-theme="dark"] .tmrow:not(.tmhead):hover {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+/* Disable Hover Animation on Touch Devices */
+@media (hover: none) {
+    .card:hover,
+    .cream:hover,
+    .note:hover,
+    .tm:hover,
+    .tmrow:hover,
+    .countdown:hover,
+    .bank-info:hover,
+    .btn:hover,
+    .pill:hover,
+    #galleryGrid .gal:hover,
+    #donateCard .donate-images img:hover,
+    #donateCard .donate-photos img:hover {
+        transform: none;
+        filter: none;
+    }
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
+/* =====================================
+   ABOUT MASJID - ROYAL ISLAMIC DESIGN
+===================================== */
+
+#committeeSection .about-card {
+    background: linear-gradient(145deg, #164833, #0D3023) !important;
+    color: #F3F0E7 !important;
+    border: 1px solid #B99A5A !important;
+    border-radius: 18px !important;
+    padding: 28px 22px !important;
+    margin-bottom: 22px !important;
+    text-align: center !important;
+    line-height: 1.9 !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#committeeSection .about-kicker {
+    color: #D9BD7A;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+#committeeSection .about-title {
+    color: #F5E8C6 !important;
+    font-size: 25px;
+    font-weight: 700;
+    margin: 0 0 15px;
+}
+
+#committeeSection .about-divider {
+    width: 75px;
+    height: 2px;
+    background: #B99A5A;
+    margin: 0 auto 20px;
+}
+
+#committeeSection .about-subtitle {
+    color: #D9BD7A;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 18px;
+}
+
+#committeeSection .about-card p {
+    color: #F3F0E7 !important;
+    font-size: 14px;
+    line-height: 1.9;
+    text-align: center;
+    margin: 13px 0;
+}
+
+#committeeSection .about-footer {
+    color: #D9BD7A;
+    font-size: 13px;
+    font-style: italic;
+    font-weight: 600;
+    border-top: 1px solid rgba(185,154,90,0.5);
+    padding-top: 15px;
+    margin-top: 20px;
+}
+
+#committeeSection .about-card:hover {
+    transform: translateY(-3px);
+    border-color: #D9BD7A !important;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+}
+
+@media (max-width: 480px) {
+    #committeeSection .about-card {
+        padding: 23px 16px !important;
+    }
+
+    #committeeSection .about-title {
+        font-size: 22px;
+    }
+
+    #committeeSection .about-subtitle {
+        font-size: 15px;
+    }
+}
+#committeeSection .about-card .about-intro {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 2;
+    color: #FFF8E8 !important;
+    max-width: 540px;
+    margin: 18px auto !important;
+}
+
+#committeeSection .about-card .about-description {
+    font-size: 14px;
+    line-height: 2;
+    color: #DCE8DF !important;
+    max-width: 500px;
+    margin: 18px auto !important;
+}
+
+
+/* =====================================
+   GLOBAL MOBILE TOUCH EFFECT
+   FULL WEBSITE
+===================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+    /* All cards and content boxes */
+    .card:active,
+    .cream:active,
+    .note:active,
+    .tm:active,
+    .tmrow:active,
+    .countdown:active,
+    .bank-info:active,
+    .fx-committee:active,
+    .about-card:active {
+        transform: translateY(-2px) scale(0.98);
+        filter: brightness(1.08);
+        transition: 0.2s ease;
+    }
+
+    /* All buttons */
+    .btn:active,
+    button:active,
+    .icon-btn:active,
+    .small-btn:active {
+        transform: scale(0.95);
+        filter: brightness(1.12);
+        transition: 0.15s ease;
+    }
+
+    /* All images */
+    img:active,
+    .donate-img:active,
+    #galleryGrid .gal:active {
+        transform: scale(0.97);
+        filter: brightness(1.08);
+        transition: 0.2s ease;
+    }
+
+    /* All links */
+    a:active {
+        filter: brightness(1.15);
+        transition: 0.15s ease;
+    }
+
+    /* All interactive elements */
+    [role="button"]:active,
+    [onclick]:active {
+        filter: brightness(1.08);
+        transition: 0.15s ease;
+    }
+}
+
+
+/* PREMIUM GOLD BORDER FOOTER */
+
+.foot {
+    width: calc(100% - 24px);
+    max-width: 1000px;
+    margin: 35px auto 45px;
+    padding: 28px 18px;
+    background: #123D2D;
+    border: 2px solid #B99A5A;
+    border-radius: 28px;
+    text-align: center;
+    color: #F5E8C6;
+    box-shadow: 0 6px 20px rgba(0,0,0,.15);
+}
+
+    /* Footer Icon */
+    .foot .footer-icon {
+        color: #D9BD7A;
+        font-size: 25px;
+        margin-bottom: 8px;
+    }
+
+    /* Masjid Name */
+    .foot #footName {
+        color: #D9BD7A;
+        font-size: 23px;
+        font-weight: 700;
+        letter-spacing: .5px;
+        margin-bottom: 9px;
+    }
+
+    /* Address */
+    .foot #footAddr {
+        color: #F3F0E7;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    /* Divider */
+    .foot .footer-divider {
+        width: 65px;
+        height: 2px;
+        background: #B99A5A;
+        margin: 16px auto;
+        border-radius: 5px;
+    }
+
+    /* Last Updated */
+    .foot .site-version {
+        color: #D9BD7A;
+        font-size: 12px;
+        letter-spacing: .4px;
+        opacity: 1 !important;
+    }
+
+/* Mobile */
+@media (max-width: 480px) {
+    .foot {
+        width: calc(100% - 24px);
+        padding: 24px 14px;
+        margin: 25px auto 40px;
+        border-radius: 24px;
+    }
+
+        .foot #footName {
+            font-size: 21px;
+        }
+
+        .foot #footAddr {
+            font-size: 13px;
+        }
+}
+
+
+/* HEADER - ROYAL ISLAMIC */
+
+.top {
+    background: #123D2D;
+    border-bottom: 1px solid #B99A5A;
+    padding: 12px 20px;
+}
+
+    .top .brand {
+        gap: 12px;
+    }
+
+        .top .brand img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+        }
+
+    .top .brand-en {
+        color: #F5E8C6;
+        font-size: 19px;
+        font-weight: 700;
+    }
+
+    .top .brand-ur {
+        color: #D9BD7A;
+        font-size: 16px;
+    }
+
+    .top .icon-btn {
+        border: 1px solid #B99A5A;
+        color: #D9BD7A;
+        border-radius: 12px;
+        background: #1B563E;
+    }
+
+
+/* HERO - ROYAL ISLAMIC */
+
+.hero {
+    background: #123D2D;
+    color: #F5E8C6;
+    border: 1px solid #B99A5A;
+    border-radius: 0 0 28px 28px;
+    margin: 0 12px 25px;
+    padding: 35px 20px;
+    text-align: center;
+    box-shadow: 0 7px 20px rgba(0,0,0,.15);
+}
+
+    .hero .bismillah {
+        color: #D9BD7A;
+        font-size: 25px;
+        margin-bottom: 18px;
+        line-height: 1.8;
+    }
+
+    .hero h1 {
+        color: #F5E8C6;
+        font-size: 30px;
+        margin: 10px 0;
+        font-weight: 700;
+    }
+
+    .hero #heroAddress {
+        color: #F3F0E7;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+.hero-dates {
+    background: #1B563E;
+    border: 1px solid #B99A5A;
+    border-radius: 12px;
+    padding: 10px;
+    margin: 20px auto;
+    max-width: 420px;
+}
+
+.hero .dates {
+    color: #D9BD7A;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.hero .hero-btns {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.hero .btn.gold {
+    background: #D9BD7A;
+    color: #123D2D;
+    border: 1px solid #D9BD7A;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.hero .btn.ghost {
+    background: transparent;
+    color: #F5E8C6;
+    border: 1px solid #D9BD7A;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .top {
+        padding: 10px 12px;
+    }
+
+        .top .brand-en {
+            font-size: 16px;
+        }
+
+    .hero {
+        padding: 28px 14px;
+        margin-left: 8px;
+        margin-right: 8px;
+    }
+
+        .hero .bismillah {
+            font-size: 22px;
+        }
+
+        .hero h1 {
+            font-size: 25px;
+        }
+
+        .hero .hero-btns {
+            gap: 9px;
+        }
+
+            .hero .hero-btns .btn {
+                flex: 1;
+                min-width: 125px;
+                text-align: center;
+            }
+}
+
+/* HEADER BRAND FIX */
+
+.top .brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    min-width: 0;
+}
+
+    .top .brand img {
+        display: block !important;
+        width: 42px !important;
+        height: 42px !important;
+        min-width: 42px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+    .top .brand > div {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+        line-height: 1.5;
+    }
+
+.top .brand-en {
+    color: #F5E8C6 !important;
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.top .brand-ur {
+    color: #D9BD7A !important;
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 17px;
+    direction: rtl;
+    line-height: 1.7;
+}
+
+/* ROUND MASJID LOGO */
+
+.top .brand img {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    overflow: hidden;
+    border: 2px solid #B99A5A;
+    background: #F5E8C6;
+    padding: 3px;
+    display: block;
+}
+
+/* HERO FULL ROUNDED SECTION */
+
+.hero {
+    border: 2px solid #B99A5A !important;
+    border-radius: 28px !important;
+    margin: 18px 12px 30px !important;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =================================
+   ROYAL ISLAMIC HEADER
+================================= */
+
+.top {
+    background: #123D2D;
+    border-bottom: 1px solid #B99A5A;
+    padding: 12px 20px;
+}
+
+    .top .brand {
+        gap: 12px;
+    }
+
+    .top .brand-en {
+        color: #F5E8C6;
+        font-size: 19px;
+        font-weight: 700;
+    }
+
+    .top .brand-ur {
+        color: #D9BD7A;
+        font-family: 'Noto Naskh Arabic', serif;
+        font-size: 17px;
+    }
+
+    .top .icon-btn {
+        background: #1B563E;
+        color: #D9BD7A;
+        border: 1px solid #B99A5A;
+        border-radius: 12px;
+    }
+
+
+/* =================================
+   ROYAL ISLAMIC HERO
+================================= */
+
+.hero {
+    background: #123D2D;
+    color: #F5E8C6;
+    border: 1px solid #B99A5A;
+    border-radius: 0 0 28px 28px;
+    margin: 0 12px 25px;
+    padding: 35px 20px;
+    text-align: center;
+    box-shadow: 0 7px 20px rgba(0,0,0,.15);
+}
+
+    .hero .bismillah {
+        color: #D9BD7A;
+        font-family: 'Noto Naskh Arabic', serif;
+        font-size: 27px;
+        margin-bottom: 18px;
+        line-height: 1.8;
+    }
+
+    .hero h1 {
+        color: #F5E8C6;
+        font-size: 30px;
+        font-weight: 700;
+        margin: 10px 0;
+    }
+
+    .hero #heroAddress {
+        color: #F3F0E7;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+.hero-dates {
+    background: #1B563E;
+    border: 1px solid #B99A5A;
+    border-radius: 12px;
+    padding: 10px;
+    margin: 20px auto;
+    max-width: 420px;
+}
+
+.hero .dates {
+    color: #D9BD7A;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.hero .hero-btns {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.hero .btn.gold {
+    background: #D9BD7A;
+    color: #123D2D;
+    border: 1px solid #D9BD7A;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.hero .btn.ghost {
+    background: transparent;
+    color: #F5E8C6;
+    border: 1px solid #D9BD7A;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+
+/* =================================
+   PREMIUM GOLD FOOTER
+================================= */
+
+.foot {
+    width: calc(100% - 24px);
+    max-width: 1000px;
+    margin: 35px auto 45px;
+    padding: 28px 18px;
+    background: #123D2D;
+    border: 2px solid #B99A5A;
+    border-radius: 28px;
+    text-align: center;
+    color: #F5E8C6;
+    box-shadow: 0 6px 20px rgba(0,0,0,.15);
+}
+
+    .foot .footer-icon {
+        color: #D9BD7A;
+        font-size: 25px;
+        margin-bottom: 8px;
+    }
+
+    .foot #footName {
+        color: #D9BD7A;
+        font-size: 23px;
+        font-weight: 700;
+        margin-bottom: 9px;
+    }
+
+    .foot #footAddr {
+        color: #F3F0E7;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .foot .footer-divider {
+        width: 65px;
+        height: 2px;
+        background: #B99A5A;
+        margin: 16px auto;
+        border-radius: 5px;
+    }
+
+    .foot .site-version {
+        color: #D9BD7A;
+        font-size: 12px;
+        letter-spacing: .4px;
+        opacity: 1 !important;
+    }
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 480px) {
+
+    .top {
+        padding: 10px 12px;
+    }
+
+        .top .brand-en {
+            font-size: 16px;
+        }
+
+    .hero {
+        padding: 28px 14px;
+        margin-left: 8px;
+        margin-right: 8px;
+    }
+
+        .hero .bismillah {
+            font-size: 23px;
+        }
+
+        .hero h1 {
+            font-size: 25px;
+        }
+
+        .hero .hero-btns {
+            gap: 9px;
+        }
+
+            .hero .hero-btns .btn {
+                flex: 1;
+                min-width: 125px;
+                text-align: center;
+            }
+
+    .foot {
+        width: calc(100% - 24px);
+        padding: 24px 14px;
+        margin: 25px auto 40px;
+        border-radius: 24px;
+    }
+
+        .foot #footName {
+            font-size: 21px;
+        }
+
+        .foot #footAddr {
+            font-size: 13px;
+        }
+}

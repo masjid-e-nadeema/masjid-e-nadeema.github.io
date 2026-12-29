@@ -185,19 +185,45 @@ function ensureSectionsF() {
 }
 
 function renderSunF() {
-    var sec = document.getElementById('sunSection'), auto = sunF(new Date()) || {}, man = S.sunManual || {};
-    var vals = [['sunrise', man.sunrise || auto.rise], ['zawal', man.zawal || auto.noon], ['sunset', man.sunset || auto.set]];
+    var sec = document.getElementById('sunSection');
+
+    // Automatic Hyderabad Sun Times
+    var auto = sunF(new Date()) || {};
+
+    var vals = [
+        ['sunrise', auto.rise],
+        ['zawal', auto.noon],
+        ['sunset', auto.set]
+    ];
+
     sec.innerHTML = '';
-    if (!vals.some(function (v) { return v[1]; })) { sec.hidden = true; return; }
+
+    if (!vals.some(function (v) { return v[1]; })) {
+        sec.hidden = true;
+        return;
+    }
+
     var wrap = el('div', 'sun-times-container');
     wrap.appendChild(el('h2', '', t('sun_times')));
+
     var g = el('div', 'sun-times-cards');
+
     vals.forEach(function (x) {
         if (!x[1]) return;
-        var c = el('div', 'tm'); c.appendChild(document.createTextNode(t(x[0])));
-        var b = el('b', '', fmt12(x[1])); b.dir = 'ltr'; c.appendChild(b); g.appendChild(c);
+
+        var c = el('div', 'tm');
+        c.appendChild(document.createTextNode(t(x[0])));
+
+        var b = el('b', '', fmt12(x[1]));
+        b.dir = 'ltr';
+
+        c.appendChild(b);
+        g.appendChild(c);
     });
-    wrap.appendChild(g); sec.appendChild(wrap); sec.hidden = false;
+
+    wrap.appendChild(g);
+    sec.appendChild(wrap);
+    sec.hidden = false;
 }
 
 function approxF(time) {
@@ -325,20 +351,137 @@ function renderEidF() {
     sec.appendChild(card); sec.hidden = false;
 }
 
-/* About and committee (hidden until switched on and names are filled) */
+/* About and Committee */
 function renderCommitteeF() {
-    var sec = document.getElementById('committeeSection'), list = S.committee || [];
+    var sec = document.getElementById('committeeSection');
+    var list = S.committee || [];
+
     sec.innerHTML = '';
-    if (!yesF(swF('show_committee', 'no')) || !list.length) { sec.hidden = true; return; }
-    sec.appendChild(el('h2', '', t('committee_title')));
-    list.forEach(function (m) {
-        var card = el('div', 'card fx-committee'), left = el('div');
-        left.appendChild(el('b', '', m.name)); if (m.role) left.appendChild(el('div', 'muted small', m.role));
-        card.appendChild(left);
-        var tel = String(m.phone || '').replace(/[^\d+]/g, '');
-        if (tel) { var a = el('a', 'btn gold', t('call')); a.href = 'tel:' + tel; a.style.padding = '6px 16px'; card.appendChild(a); }
-        sec.appendChild(card);
-    });
+
+    // ABOUT MASJID E NADEEMA
+
+    // ABOUT MASJID E NADEEMA - ROYAL ISLAMIC DESIGN
+
+    var about = el('div', 'card about-card');
+
+
+    const aboutHeadingTranslations = {
+        en: {
+            kicker: '✦ OUR MASJID ✦',
+            title: 'About Masjid e Nadeema',
+            subtitle: 'A Place of Worship, Knowledge & Unity'
+        },
+        ur: {
+            kicker: '✦ ہماری مسجد ✦',
+            title: 'مسجد ندیمہ کے بارے میں',
+            subtitle: 'عبادت، علم اور اتحاد کا مرکز'
+        },
+        hi: {
+            kicker: '✦ हमारी मस्जिद ✦',
+            title: 'मस्जिद-ए-नदीमा के बारे में',
+            subtitle: 'इबादत, ज्ञान और एकता का केंद्र'
+        },
+        te: {
+            kicker: '✦ మా మస్జిద్ ✦',
+            title: 'మస్జిద్-ఎ-నదీమా గురించి',
+            subtitle: 'ప్రార్థన, జ్ఞానం మరియు ఐక్యతకు నిలయం'
+        },
+        ar: {
+            kicker: '✦ مسجدنا ✦',
+            title: 'عن مسجد نديمة',
+            subtitle: 'مكان للعبادة والعلم والوحدة'
+        }
+    };
+
+    const aboutHeading = aboutHeadingTranslations[lang] || aboutHeadingTranslations.en;
+
+    about.appendChild(el('div', 'about-kicker', aboutHeading.kicker));
+
+    about.appendChild(el('h2', 'about-title', aboutHeading.title));
+
+    about.appendChild(el('div', 'about-divider'));
+
+    about.appendChild(el('h3', 'about-subtitle', aboutHeading.subtitle));
+
+
+    const aboutTranslations = {
+        en: {
+            intro: 'Masjid e Nadeema is more than a place of worship. It is a place where faith grows, knowledge is shared and the community comes together.',
+            description: 'Through daily prayers, Islamic learning and community activities, we strive to strengthen faith, brotherhood and unity.'
+        },
+        ur: {
+            intro: 'مسجد ندیمہ عبادت کی جگہ سے بڑھ کر ہے۔ یہ وہ مقام ہے جہاں ایمان پروان چڑھتا ہے، علم بانٹا جاتا ہے اور پوری برادری ایک ساتھ جمع ہوتی ہے۔',
+            description: 'روزانہ کی نمازوں، اسلامی تعلیم اور اجتماعی سرگرمیوں کے ذریعے ہم ایمان، بھائی چارے اور اتحاد کو مضبوط بنانے کی کوشش کرتے ہیں۔'
+        },
+        hi: {
+            intro: 'मस्जिद-ए-नदीमा केवल इबादत की जगह नहीं है। यह एक ऐसी जगह है जहाँ ईमान बढ़ता है, ज्ञान साझा किया जाता है और समुदाय एक साथ आता है।',
+            description: 'रोज़ाना की नमाज़, इस्लामी शिक्षा और सामुदायिक गतिविधियों के ज़रिए हम ईमान, भाईचारे और एकता को मज़बूत करने का प्रयास करते हैं।'
+        },
+        te: {
+            intro: 'మస్జిద్-ఎ-నదీమా కేవలం ప్రార్థనా స్థలం మాత్రమే కాదు. ఇక్కడ విశ్వాసం పెరుగుతుంది, జ్ఞానం పంచబడుతుంది మరియు సమాజం ఒక్కటిగా కలుస్తుంది.',
+            description: 'రోజువారీ నమాజులు, ఇస్లామిక్ విద్య మరియు సామాజిక కార్యక్రమాల ద్వారా విశ్వాసం, సోదరభావం మరియు ఐక్యతను బలోపేతం చేయడానికి మేము కృషి చేస్తున్నాము.'
+        },
+        ar: {
+            intro: 'مسجد نديمة ليست مجرد مكان للعبادة، بل هي مكان ينمو فيه الإيمان، ويتبادل فيه الناس العلم، ويجتمع فيه أفراد المجتمع.',
+            description: 'من خلال الصلوات اليومية والتعليم الإسلامي والأنشطة المجتمعية، نسعى إلى تعزيز الإيمان والأخوة والوحدة.'
+        }
+    };
+
+    const aboutText = aboutTranslations[lang] || aboutTranslations.en;
+
+    about.appendChild(el('p', 'about-intro', aboutText.intro));
+    about.appendChild(el('p', 'about-description', aboutText.description));
+
+
+    
+const aboutFooterTranslations = {
+  en: 'Faith  •  Knowledge  •  Brotherhood',
+  ur: 'ایمان  •  علم  •  بھائی چارہ',
+  hi: 'ईमान  •  ज्ञान  •  भाईचारा',
+  te: 'విశ్వాసం  •  జ్ఞానం  •  సోదరభావం',
+  ar: 'الإيمان  •  العلم  •  الأخوة'
+};
+
+about.appendChild(el(
+  'div',
+  'about-footer',
+  aboutFooterTranslations[lang] || aboutFooterTranslations.en
+));
+
+
+    sec.appendChild(about);
+
+
+    // MANAGING COMMITTEE - GOOGLE SHEET
+    if (yesF(swF('show_committee', 'no')) && list.length) {
+
+        sec.appendChild(el('h2', '', t('committee_title')));
+
+        list.forEach(function (m) {
+            var card = el('div', 'card fx-committee');
+            var left = el('div');
+
+            left.appendChild(el('b', '', m.name));
+
+            if (m.role) {
+                left.appendChild(el('div', 'muted small', m.role));
+            }
+
+            card.appendChild(left);
+
+            var tel = String(m.phone || '').replace(/[^\d+]/g, '');
+
+            if (tel) {
+                var a = el('a', 'btn gold', t('call'));
+                a.href = 'tel:' + tel;
+                a.style.padding = '6px 16px';
+                card.appendChild(a);
+            }
+
+            sec.appendChild(card);
+        });
+    }
+
     sec.hidden = false;
 }
 
@@ -376,7 +519,8 @@ function renderFeaturesF() {
     try {
         ensureSectionsF();
         var map = document.querySelector('#mapFrame'); if (map && map.closest('section')) map.closest('section').style.display = 'none';   // Location removed
-        renderSunF(); renderClassesF(); renderRamzanF(); renderEidF(); renderCommitteeF(); renderAppF();
+        renderSunF(); renderClassesF(); renderRamzanF(); renderEidF();
+        renderCommitteeF(); renderAppF();
     } catch (err) { console.warn('features.js', err); }
 }
 (function () {
@@ -408,3 +552,4 @@ function renderFeaturesF() {
 
     setInterval(function () { renderFeaturesF(); }, 60000);
 })();
+

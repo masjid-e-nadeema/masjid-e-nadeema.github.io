@@ -19,7 +19,7 @@ function addDonatePhotos() {
     const box = document.createElement('div');
     box.className = 'donate-photos';
     list.forEach(function (p) {
-        const src = typeof p === 'string' ? p : (p && p.src);
+        const src = typeof p === 'string' ? p : (p && (p.image || p.src));
         const alt = (p && p.alt) || 'Donate photo';
         if (!src) return;
         const img = document.createElement('img');

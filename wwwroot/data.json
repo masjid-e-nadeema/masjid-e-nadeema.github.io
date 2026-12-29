@@ -76,7 +76,21 @@
       "bank": "Indian Bank Tolichowki Branch",
       "account": "8389955959",
       "ifsc": "IDIB000T601"
-    }
+    },
+    "photos": [
+      {
+        "name": "",
+        "image": "images/3.jpg"
+      },
+      {
+        "name": "",
+        "image": "images/6.jpg"
+      },
+      {
+        "name": "",
+        "image": "images/5.jpg"
+      }
+    ]
   },
   "gallery": [
     {
@@ -96,19 +110,11 @@
       "alt": "Masjid-e-Nadeema prayer hall"
     },
     {
-      "src": "images/3.jpg",
+      "src": "images/masjid2.jpg",
       "alt": "Masjid-e-Nadeema prayer hall"
     },
     {
-      "src": "images/4.jpg",
-      "alt": "Masjid-e-Nadeema prayer hall"
-    },
-    {
-      "src": "images/5.jpg",
-      "alt": "Masjid-e-Nadeema prayer hall"
-    },
-    {
-      "src": "images/6.jpg",
+      "src": "images/masjid3.jpeg",
       "alt": "Masjid-e-Nadeema prayer hall"
     }
   ],

@@ -108,6 +108,7 @@ const I18N = {
     contact:'اتصل بنا', imam:'الإمام', phone:'الهاتف', email:'البريد', close:'إغلاق'
   }
 };
+
 Object.assign(I18N.en, { fb_email_app:'Send it through your email app instead', azaan:'Azaan', salah:'Salah', qibla_help:'On iPhone: Settings > Safari > Motion & Orientation Access, then try again. The site must be opened with https.' });
 Object.assign(I18N.ur, { azaan:'اذان', salah:'جماعت' });
 Object.assign(I18N.hi, { azaan:'अज़ान', salah:'जमात' });
@@ -117,7 +118,74 @@ Object.assign(I18N.en, { in_progress:'Namaz in progress', current_prayer:'Curren
 Object.assign(I18N.ur, { in_progress:'نماز جاری ہے', current_prayer:'موجودہ نماز', until_azaan:'اذان میں باقی', until_salah:'جماعت میں باقی' });
 Object.assign(I18N.hi, { in_progress:'नमाज़ जारी है', current_prayer:'मौजूदा नमाज़', until_azaan:'अज़ान में बाकी', until_salah:'जमात में बाकी' });
 Object.assign(I18N.te, { in_progress:'నమాజ్ జరుగుతోంది', current_prayer:'ప్రస్తుత నమాజ్', until_azaan:'అజాన్‌కు మిగిలింది', until_salah:'జమాత్‌కు మిగిలింది' });
-Object.assign(I18N.ar, { in_progress:'الصلاة جارية', current_prayer:'الصلاة الحالية', until_azaan:'المتبقي للأذان', until_salah:'المتبقي للإقامة' });
+Object.assign(I18N.ar, { in_progress: 'الصلاة جارية', current_prayer: 'الصلاة الحالية', until_azaan: 'المتبقي للأذان', until_salah: 'المتبقي للإقامة' });
+
+// Additional translations for all 5 languages
+Object.assign(I18N.en, {
+  taraweeh_ground: 'Taraweeh – Ground Floor',
+  taraweeh_second: 'Taraweeh – 2nd Floor',
+  bank_branch: 'Branch',
+  fb_email_app: 'Send it through your email app instead',
+  qibla_help: 'On iPhone: Settings > Safari > Motion & Orientation Access, then try again. The site must be opened with https.',
+  get_app: 'Get the app',
+  get_app_text: 'Namaz timings and more, right on your phone',
+  download_apk: 'Download Android app',
+  iphone_steps: 'iPhone: Safari, Share, Add to Home Screen',
+  last_updated: 'Last Updated'
+});
+
+Object.assign(I18N.ur, {
+  taraweeh_ground: 'تراویح – گراؤنڈ فلور',
+  taraweeh_second: 'تراویح – دوسری منزل',
+  bank_branch: 'برانچ',
+  fb_email_app: 'اس کے بجائے اپنی ای میل ایپ سے بھیجیں',
+  qibla_help: 'آئی فون میں Settings > Safari > Motion & Orientation Access کھولیں اور دوبارہ کوشش کریں۔ ویب سائٹ HTTPS پر کھولیں۔',
+  get_app: 'ایپ حاصل کریں',
+  get_app_text: 'نماز کے اوقات اور مزید معلومات اپنے فون پر',
+  download_apk: 'اینڈرائیڈ ایپ ڈاؤن لوڈ کریں',
+  iphone_steps: 'آئی فون: Safari کھولیں، Share دبائیں، Add to Home Screen منتخب کریں',
+  last_updated: 'آخری بار اپ ڈیٹ'
+});
+
+Object.assign(I18N.hi, {
+  taraweeh_ground: 'तरावीह – ग्राउंड फ़्लोर',
+  taraweeh_second: 'तरावीह – दूसरी मंज़िल',
+  bank_branch: 'शाखा',
+  fb_email_app: 'इसके बजाय अपने ईमेल ऐप से भेजें',
+  qibla_help: 'iPhone में Settings > Safari > Motion & Orientation Access खोलें और फिर कोशिश करें। वेबसाइट HTTPS पर खोलें।',
+  get_app: 'ऐप प्राप्त करें',
+  get_app_text: 'नमाज़ के समय और अधिक जानकारी अपने फ़ोन पर',
+  download_apk: 'Android ऐप डाउनलोड करें',
+  iphone_steps: 'iPhone: Safari खोलें, Share दबाएँ और Add to Home Screen चुनें',
+  last_updated: 'आखिरी अपडेट'
+});
+
+Object.assign(I18N.te, {
+  taraweeh_ground: 'తరావీహ్ – గ్రౌండ్ ఫ్లోర్',
+  taraweeh_second: 'తరావీహ్ – రెండవ అంతస్తు',
+  bank_branch: 'శాఖ',
+  fb_email_app: 'దీనికి బదులుగా మీ ఇమెయిల్ యాప్ ద్వారా పంపండి',
+  qibla_help: 'iPhoneలో Settings > Safari > Motion & Orientation Access తెరిచి మళ్లీ ప్రయత్నించండి. వెబ్‌సైట్‌ను HTTPSలో తెరవండి.',
+  get_app: 'యాప్ పొందండి',
+  get_app_text: 'నమాజ్ సమయాలు మరియు మరిన్ని వివరాలు మీ ఫోన్‌లో',
+  download_apk: 'Android యాప్ డౌన్‌లోడ్ చేయండి',
+  iphone_steps: 'iPhone: Safari తెరిచి Share నొక్కి Add to Home Screen ఎంచుకోండి',
+  last_updated: 'చివరిగా నవీకరించబడింది'
+});
+
+Object.assign(I18N.ar, {
+  taraweeh_ground: 'التراويح – الطابق الأرضي',
+  taraweeh_second: 'التراويح – الطابق الثاني',
+  bank_branch: 'الفرع',
+  fb_email_app: 'أرسلها باستخدام تطبيق البريد الإلكتروني بدلًا من ذلك',
+  qibla_help: 'على iPhone: افتح Settings > Safari > Motion & Orientation Access ثم حاول مرة أخرى. يجب فتح الموقع باستخدام HTTPS.',
+  get_app: 'احصل على التطبيق',
+  get_app_text: 'مواقيت الصلاة والمزيد على هاتفك',
+  download_apk: 'تحميل تطبيق Android',
+  iphone_steps: 'iPhone: افتح Safari، ثم Share، ثم اختر Add to Home Screen',
+  last_updated: 'آخر تحديث'
+});
+
 const LANGS = [['en','English'],['ur','اردو'],['hi','हिन्दी'],['te','తెలుగు'],['ar','العربية']];
 const LOCALES = { en:'en-IN', ur:'ur-IN', hi:'hi-IN', te:'te-IN', ar:'ar' };
 const RTL = ['ur','ar'];
@@ -449,6 +517,7 @@ function prayersFor(base){
     return { key, azaan: tm[key].azaan, salah: tm[key].salah, azaanAt, salahAt, first, endAt: new Date(last.getTime() + grace * 60000) };
   }).filter(Boolean);
 }
+
 /* A prayer stays "current" until Salah time + 15 minutes. Then the next prayer is shown. */
 function nextPrayer(){
   const now = new Date();
@@ -490,15 +559,22 @@ function tick(){
 }
 
 /* ---------- Eid / Ramzan ---------- */
-function renderRamzan(){
-  const g = $('#ramzanGrid'); g.innerHTML = '';
-  const r = S.ramzan || D.ramzan || {};
-  ['sehri','iftar','taraweeh','eid'].forEach(k => {
-    const c = el('div', 'cream');
-    c.appendChild(el('b', '', t(k)));
-    c.appendChild(el('span', 'muted small', r[k] ? r[k] : t('tba')));
-    g.appendChild(c);
-  });
+/* ---------- Eid / Ramzan ---------- */
+function renderRamzan() {
+    const g = $('#ramzanGrid'); g.innerHTML = '';
+    const r = S.ramzan || D.ramzan || {};
+
+    [
+        ['sehri', t('sehri'), r.sehri],
+        ['iftar', t('iftar'), r.iftar],
+        ['taraweeh_ground', 'Taraweeh – Ground Floor', r.taraweeh_ground],
+        ['taraweeh_second', 'Taraweeh – 2nd Floor', r.taraweeh_second]
+    ].forEach(([k, label, value]) => {
+        const c = el('div', 'cream');
+        c.appendChild(el('b', '', label));
+        c.appendChild(el('span', 'muted small', value ? value : t('tba')));
+        g.appendChild(c);
+    });
 }
 
 /* ---------- Dua and Hadith ---------- */
@@ -653,20 +729,32 @@ function renderDonate() {
         c.appendChild(el('p', 'muted', t('tba')));
         return;
     }
-
     // Images side by side
     const imageRow = el('div', 'donate-images');
 
-    if (img) {
+    function addDonateImage(src, alt) {
+        if (!src) return;
+
         const i = document.createElement('img');
-        i.src = img;
-        i.alt = d.title || 'Donate';
+        i.src = src;
+        i.alt = alt;
         i.className = 'donate-img';
         i.loading = 'lazy';
 
+        i.style.width = '100%';
+        i.style.height = 'auto';
+        i.style.maxWidth = '100%';
+        i.style.objectFit = 'contain';
+        i.style.objectPosition = 'center center';
+        i.style.borderRadius = '14px';
+        i.style.display = 'block';
+        i.style.justifySelf = 'center';
+        i.style.margin = '0';
+        i.style.padding = '0';
+
         i.addEventListener('click', () => {
-            $('#lightboxImg').src = img;
-            $('#lightboxImg').alt = i.alt;
+            $('#lightboxImg').src = src;
+            $('#lightboxImg').alt = alt;
             const dialog = $('#lightbox');
             if (dialog.showModal) dialog.showModal();
         });
@@ -674,22 +762,8 @@ function renderDonate() {
         imageRow.appendChild(i);
     }
 
-    if (qr) {
-        const i = document.createElement('img');
-        i.src = qr;
-        i.alt = 'UPI QR';
-        i.className = 'donate-img';
-        i.loading = 'lazy';
-
-        i.addEventListener('click', () => {
-            $('#lightboxImg').src = qr;
-            $('#lightboxImg').alt = 'UPI QR';
-            const dialog = $('#lightbox');
-            if (dialog.showModal) dialog.showModal();
-        });
-
-        imageRow.appendChild(i);
-    }
+    addDonateImage(img, d.title || 'Donate');
+    addDonateImage(qr, 'UPI QR');
 
     if (imageRow.children.length) {
         c.appendChild(imageRow);
@@ -702,7 +776,6 @@ function renderDonate() {
     if (d.text) {
         c.appendChild(el('p', 'donate-text', d.text));
     }
-
     // UPI details
 
 
@@ -736,27 +809,36 @@ function renderDonate() {
         info.appendChild(upiRow);
         c.appendChild(info);
     }
-
-
-// Bank details
+    // Bank details
     const bankInfo = el('div', 'bank-info');
 
-    [
-        ['account_name', b.accountName],
-        ['bank', b.bank],
-        ['account', b.account],
-        ['ifsc', b.ifsc]
-    ].forEach(([k, v]) => {
-        if (!v) return;
+    const bankGrid = el('div', 'bank-grid');
+
+    const bankDetails = [
+        ['Account Name', b.accountName],
+        ['Bank', 'Indian Bank'],
+        ['Branch', 'Tolichowki Branch'],
+        ['IFSC Code', b.ifsc],
+        ['Account Number', b.account]
+    ];
+
+    bankDetails.forEach(([label, value]) => {
+        if (!value) return;
 
         const line = el('div', 'kv');
-        line.appendChild(el('span', '', t(k) + ': '));
-        line.appendChild(document.createTextNode(v));
+        line.appendChild(el('span', '', label));
+        line.appendChild(el('b', '', value));
 
-        bankInfo.appendChild(line);
+        if (label === 'Account Number') {
+            line.classList.add('account-number');
+        }
+
+        bankGrid.appendChild(line);
     });
 
-    if (bankInfo.children.length) {
+    bankInfo.appendChild(bankGrid);
+
+    if (bankGrid.children.length) {
         c.appendChild(bankInfo);
     }
 
@@ -960,9 +1042,12 @@ async function init(){
   $('#brandEn').textContent = D.name; $('#brandUr').textContent = D.nameUr || '';
   $('#heroName').textContent = D.name; $('#heroAddress').textContent = D.address;
   $('#footName').textContent = D.name; $('#footAddr').textContent = D.address;
-  const q = encodeURIComponent(D.mapQuery || D.address);
-  $('#directionsBtn').href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
-  $('#mapFrame').src = `https://www.google.com/maps?q=${q}&output=embed`;
+    const q = encodeURIComponent(D.mapQuery || D.address);
+
+    $('#directionsBtn').href =
+        `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=driving`;
+
+    $('#directionsBtn').removeAttribute('target');
 
   initFeedback(); initShareInstall();
   setLang(store.get('lang') || 'en');
