@@ -4,7 +4,7 @@
     "target": {
       "namespace": "android_app",
       "package_name": "io.github.masjid_e_nadeema.twa",
-      "sha256_cert_fingerprints": [ "60:1B:42:3A:8F:76:AB:C4:4E:2B:2B:AF:73:23:4D:05:0C:7D:84:7C:71:E4:87:26:97:47:E1:68:CD:B6:AA:3D" ]
+      "sha256_cert_fingerprints": [ "C7:EC:8B:7F:3B:19:A5:B7:31:6D:A1:41:37:6C:76:96:DE:39:19:D5:25:20:81:70:56:A2:8C:1C:CA:B2:55:A4" ]
     }
   }
 ]
