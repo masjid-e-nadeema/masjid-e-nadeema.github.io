@@ -492,12 +492,17 @@ function renderAppF() {
     var inApp = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true || (document.referrer || '').indexOf('android-app://') === 0;
     if (!yesF(swF('show_app_card', 'yes')) || inApp) { sec.hidden = true; return; }
     var ua = navigator.userAgent, android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
-    var link = swF('app_download_link', 'downloads/masjid-nadeema.apk');
+    var link = '/download-apk';
     sec.appendChild(el('h2', '', t('get_app')));
     var card = el('div', 'card'); card.style.textAlign = 'center';
     card.appendChild(el('b', '', 'Masjid-e-Nadeema'));
     var p = el('p', 'muted small', t('get_app_text')); p.style.margin = '4px 0 10px'; card.appendChild(p);
-    if (!ios) { var a = el('a', 'btn gold', t('download_apk')); a.href = link; a.setAttribute('download', ''); card.appendChild(a); }
+    if (!ios) {
+        var a = el('a', 'btn gold', t('download_apk'));
+        a.href = link;
+        a.setAttribute('download', 'Masjid-e-Nadeema.apk');
+        card.appendChild(a);
+    }
     if (!android) { var q = el('p', 'muted small', t('iphone_steps')); q.style.marginTop = '10px'; card.appendChild(q); }
     sec.appendChild(card); sec.hidden = false;
 }

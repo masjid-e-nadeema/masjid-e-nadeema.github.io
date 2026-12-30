@@ -131,42 +131,151 @@ TABS.push(['hijriTable', 'Hijri', 5]);
 })();
 
 /* 4. LIVE CLOCK in the top banner (12-hour, with seconds) */
-(function(){
-  Object.assign(I18N.en, { current_time:'Current time' });
-  Object.assign(I18N.ur, { current_time:'موجودہ وقت' });
-  Object.assign(I18N.hi, { current_time:'अभी का समय' });
-  Object.assign(I18N.te, { current_time:'ప్రస్తుత సమయం' });
-  Object.assign(I18N.ar, { current_time:'الوقت الآن' });
 
-  const css = document.createElement('style');
-  css.textContent =
-    '.live-clock{display:inline-block;margin:12px auto 6px;padding:8px 20px;border-radius:12px;border:1px solid var(--gold);background:rgba(0,0,0,.28);text-align:center}' +
-    '.live-clock .lc-label{color:#cfe3d9;font-size:10px;letter-spacing:1px;text-transform:uppercase}' +
-    '.live-clock .lc-time{color:#fff;font-size:30px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;direction:ltr}' +
-    '.live-clock .lc-ap{color:var(--gold);font-size:14px;font-weight:600}' +
-    '[data-theme="dark"] .live-clock .lc-label{color:var(--sub)}';
-  document.head.appendChild(css);
+/* LIVE CLOCK - Date ke side mein */
+(function () {
 
-  const hero = document.querySelector('.hero');
-  if (!hero) return;
-  const box = document.createElement('div');
-  box.className = 'live-clock';
-  box.innerHTML = '<div class="lc-label" id="lcLabel"></div><div class="lc-time"><span id="lcTime">--:--:--</span> <span class="lc-ap" id="lcAp"></span></div>';
-  const anchor = hero.querySelector('.dates') || hero.querySelector('.hero-btns');
-  if (anchor) hero.insertBefore(box, anchor); else hero.appendChild(box);
+    Object.assign(I18N.en, { current_time: 'Current Time' });
+    Object.assign(I18N.ur, { current_time: 'موجودہ وقت' });
+    Object.assign(I18N.hi, { current_time: 'अभी का समय' });
+    Object.assign(I18N.te, { current_time: 'ప్రస్తుత సమయం' });
+    Object.assign(I18N.ar, { current_time: 'الوقت الآن' });
 
-  function pad(n){ return String(n).padStart(2, '0'); }
-  function tickClock(){
-    const d = new Date();
-    let h = d.getHours();
-    const ap = h >= 12 ? 'PM' : 'AM';
-    h = h % 12 || 12;
-    document.getElementById('lcTime').textContent = pad(h) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
-    document.getElementById('lcAp').textContent = ap;
-    document.getElementById('lcLabel').textContent = t('current_time');
-  }
-  tickClock();
-  setInterval(tickClock, 1000);
+    const css = document.createElement('style');
+
+    css.textContent = `
+        .date-time-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            width: 100%;
+            margin: 12px auto;
+        }
+
+        .date-time-row .dates {
+            min-width: 0;
+            margin: 0 !important;
+        }
+
+        .live-clock {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-width: 0;
+            padding: 12px 8px;
+            margin: 0;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--soft);
+            text-align: center;
+        }
+
+        .live-clock .lc-label {
+            color: var(--sub);
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .live-clock .lc-time {
+            color: var(--ink);
+            font-size: 25px;
+            font-weight: 700;
+            line-height: 1.4;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+            direction: ltr;
+        }
+
+        .live-clock .lc-ap {
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .live-clock .clock-live {
+            color: white;
+            background: var(--ink);
+            font-size: 9px;
+            padding: 3px 9px;
+            border-radius: 20px;
+            margin-top: 3px;
+        }
+
+        @media (max-width: 480px) {
+            .date-time-row {
+                gap: 6px;
+            }
+
+            .live-clock {
+                padding: 9px 4px;
+            }
+
+            .live-clock .lc-time {
+                font-size: 17px;
+            }
+
+            .live-clock .lc-label {
+                font-size: 9px;
+            }
+        }
+    `;
+
+    document.head.appendChild(css);
+
+    const hero = document.querySelector('.hero');
+    const dates = hero?.querySelector('.dates');
+
+    if (!hero || !dates) return;
+
+    const row = document.createElement('div');
+    row.className = 'date-time-row';
+
+    const clock = document.createElement('div');
+    clock.className = 'live-clock';
+
+    clock.innerHTML = `
+        <div class="lc-label" id="lcLabel"></div>
+        <div class="lc-time">
+            <span id="lcTime">--:--:--</span>
+            <span class="lc-ap" id="lcAp"></span>
+        </div>
+        
+    `;
+
+    dates.parentNode.insertBefore(row, dates);
+    row.appendChild(dates);
+    row.appendChild(clock);
+
+    function pad(n) {
+        return String(n).padStart(2, '0');
+    }
+
+    function tickClock() {
+
+        // Actual time se 1 minute 30 seconds aage
+        const d = new Date(Date.now() + 90 * 1000);
+
+        let h = d.getHours();
+        const ap = h >= 12 ? 'PM' : 'AM';
+
+        h = h % 12 || 12;
+
+        document.getElementById('lcTime').textContent =
+            pad(h) + ':' +
+            pad(d.getMinutes()) + ':' +
+            pad(d.getSeconds());
+
+        document.getElementById('lcAp').textContent = ap;
+
+        document.getElementById('lcLabel').textContent =
+            t('current_time');
+    }
+
+    tickClock();
+    setInterval(tickClock, 1000);
+
 })();
 
 /* 5. AUTOMATIC REFRESH - the page updates itself, no need to press refresh.

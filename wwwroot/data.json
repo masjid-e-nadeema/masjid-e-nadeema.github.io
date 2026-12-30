@@ -94,27 +94,39 @@
   },
   "gallery": [
     {
+      "src": "images/masjid11.jpg",
+      "alt": "Masjid-e-Nadeema prayer hall"
+    },
+    {
+      "src": "images/masjid8.jpg",
+      "alt": "Masjid-e-Nadeema prayer hall"
+    },
+    {
+      "src": "images/masjid12.jpg",
+      "alt": "Masjid-e-Nadeema prayer hall"
+    },
+    {
       "src": "images/masjid1.jpg",
       "alt": "Masjid-e-Nadeema prayer hall"
     },
     {
+      "src": "images/masjid6.jpg",
+      "alt": "Masjid-e-Nadeema prayer hall"
+    },
+    {
+      "src": "images/masjid5.jpg",
+      "alt": "Masjid-e-Nadeema prayer hall"
+    },
+    {
+      "src": "images/masjid9.jpg",
+      "alt": "Masjid-e-Nadeema prayer hall"
+    },
+    {
       "src": "images/masjid2.jpg",
       "alt": "Masjid-e-Nadeema prayer hall"
     },
     {
-      "src": "images/masjid3.jpeg",
-      "alt": "Masjid-e-Nadeema prayer hall"
-    },
-    {
-      "src": "images/masjid4.jpeg",
-      "alt": "Masjid-e-Nadeema prayer hall"
-    },
-    {
-      "src": "images/masjid2.jpg",
-      "alt": "Masjid-e-Nadeema prayer hall"
-    },
-    {
-      "src": "images/masjid3.jpeg",
+      "src": "images/masjid10.jpg",
       "alt": "Masjid-e-Nadeema prayer hall"
     }
   ],
